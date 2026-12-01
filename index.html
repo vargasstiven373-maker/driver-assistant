@@ -69,6 +69,11 @@ textarea:focus-visible,.wa:focus-visible{outline:3px solid #6ea0ff;outline-offse
 .form .close{margin-top:0;background:var(--navy)}
 .lock{max-width:420px;margin:4vh auto 0;text-align:center}.lk{width:88px;height:88px;display:block;margin:0 auto 14px}.lock .form{text-align:start}
 .dspn{display:inline-block;margin-inline-start:6px;padding:2px 10px;border-radius:20px;background:#1e6bff1f;color:var(--blue);font-weight:700;font-size:14px}
+.plansb{display:block;width:100%;margin-top:14px;background:var(--card);color:var(--blue);border:1.5px dashed var(--blue)}
+.plans{display:grid;gap:10px;margin-bottom:6px}.plan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.plan b{font-size:18px}.plan span{color:var(--mute);font-size:14px;grid-column:1}.plan .pr{grid-column:1;font:800 28px/1.1 "Barlow Condensed",sans-serif;color:var(--navy)}
+html[data-theme=dark] .plan .pr{color:#fff}@media(prefers-color-scheme:dark){html:not([data-theme=light]) .plan .pr{color:#fff}}
+.plan .pr small{font-size:15px;font-weight:600;color:var(--mute)}.plan .nfb{grid-column:2;grid-row:1/4}
 .out{display:block;margin:22px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
 .nf{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px;border-radius:16px;border:1.5px dashed var(--blue);background:var(--card)}
 .nf b{display:block;font-size:17px}.nf span{color:var(--mute);font-size:15px}
@@ -110,12 +115,18 @@ ol.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-r
 <header><button class="back" id="back">←</button><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#163a8a"/><text x="50" y="64" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" font-family="Arial Black,Arial,sans-serif" letter-spacing="-2">D<tspan fill="#8fb6ff">A</tspan></text><path d="M24 76h52" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/></svg><h1>Driver <span>Assistant</span></h1>
 <div class="lang" role="group" aria-label="Idioma / Language / اللغة"><button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="ar" class="a">عربي</button></div></header>
 <form name="solicitud" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="Tipo"><textarea name="Problema"></textarea><input name="Conductor"><input name="Idioma"><input name="Empresa"></form>
+<form name="contratar" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="Plan"><input name="Empresa"><input name="Nombre"><input name="Telefono"><input name="Email"><input name="Conductores"><input name="Idioma"></form>
 <main id="app"></main>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
 <script>
 {
 const T={
-lockT:["Acceso para empresas","وصول للشركات"],expT:["Acceso desactivado","تم إيقاف الوصول"],expS:["El acceso de tu empresa a Driver Assistant está desactivado. Habla con tu DSP.","تم إيقاف وصول شركتك إلى Driver Assistant. تحدث مع مسؤول DSP."],lockS:["Introduce el código que te ha dado tu empresa.","أدخل الرمز الذي أعطته لك شركتك."],
+lockT:["Acceso para empresas","وصول للشركات"],getCode:["¿Quieres el código para tu empresa?","هل تريد رمزًا لشركتك؟"],seePlans:["Ver planes","عرض الخطط"],
+plansT:["Planes para empresas","خطط للشركات"],plansS:["Todos incluyen: problemas en ruta, procesos, Mentor, dudas laborales, 3 idiomas y actualizaciones.","جميعها تشمل: مشاكل الطريق، الإجراءات، Mentor، أسئلة العمل، 3 لغات والتحديثات."],
+perMonth:["€/mes","€/شهريًا"],choose:["Elegir","اختيار"],formT:["Solicitar el plan","طلب الخطة"],company:["Empresa (DSP)","الشركة (DSP)"],
+yourName:["Tu nombre","اسمك"],phone:["Teléfono","الهاتف"],emailO:["Email (opcional)","البريد الإلكتروني (اختياري)"],drivers:["Nº de conductores (opcional)","عدد السائقين (اختياري)"],
+needFields:["Rellena empresa, nombre y teléfono.","املأ الشركة والاسم والهاتف."],thanks:["¡Gracias! Te contactaremos pronto para darte tu código.","شكرًا! سنتواصل معك قريبًا لنعطيك الرمز."],
+failReq:["No se ha podido enviar. Inténtalo de nuevo en un momento.","تعذّر الإرسال. حاول مرة أخرى بعد قليل."],expT:["Acceso desactivado","تم إيقاف الوصول"],expS:["El acceso de tu empresa a Driver Assistant está desactivado. Habla con tu DSP.","تم إيقاف وصول شركتك إلى Driver Assistant. تحدث مع مسؤول DSP."],lockS:["Introduce el código que te ha dado tu empresa.","أدخل الرمز الذي أعطته لك شركتك."],
 codePh:["Código de acceso","رمز الوصول"],enter:["Entrar","دخول"],badCode:["Código no válido. Pídeselo a tu DSP.","رمز غير صالح. اطلبه من مسؤول DSP."],
 noCode:["¿No tienes código? Pídeselo a tu DSP.","ليس لديك رمز؟ اطلبه من مسؤول DSP."],logout:["Cambiar código de empresa","تغيير رمز الشركة"],
 nf:["¿No encuentras tu problema?","لم تجد مشكلتك؟"],nfS:["Pide que lo añadamos a la app.","اطلب منا إضافتها إلى التطبيق."],
@@ -318,7 +329,13 @@ const RULES=[
 ["clip",["Verificar que el viaje cuenta cuando lo apagamos","تأكد من أن الرحلة تُحتسب عند إيقاف التطبيق"]]];
 
 const EN={
-"Acceso para empresas":"Company access","Acceso desactivado":"Access disabled","El acceso de tu empresa a Driver Assistant está desactivado. Habla con tu DSP.":"Your company's access to Driver Assistant is disabled. Talk to your DSP.","Introduce el código que te ha dado tu empresa.":"Enter the code your company gave you.",
+"Acceso para empresas":"Company access","¿Quieres el código para tu empresa?":"Want a code for your company?","Ver planes":"See plans","Planes para empresas":"Plans for companies",
+"Todos incluyen: problemas en ruta, procesos, Mentor, dudas laborales, 3 idiomas y actualizaciones.":"All include: on-route problems, procedures, Mentor, work questions, 3 languages and updates.",
+"€/mes":"€/month","Elegir":"Choose","Solicitar el plan":"Request the plan","Empresa (DSP)":"Company (DSP)","Tu nombre":"Your name","Teléfono":"Phone",
+"Email (opcional)":"Email (optional)","Nº de conductores (opcional)":"Number of drivers (optional)","Rellena empresa, nombre y teléfono.":"Fill in company, name and phone.",
+"¡Gracias! Te contactaremos pronto para darte tu código.":"Thanks! We'll contact you soon with your code.","No se ha podido enviar. Inténtalo de nuevo en un momento.":"Couldn't send. Please try again in a moment.",
+"Básico":"Basic","Empresa":"Business","Hasta 20 conductores":"Up to 20 drivers","Hasta 60 conductores":"Up to 60 drivers","Conductores ilimitados":"Unlimited drivers",
+"Acceso desactivado":"Access disabled","El acceso de tu empresa a Driver Assistant está desactivado. Habla con tu DSP.":"Your company's access to Driver Assistant is disabled. Talk to your DSP.","Introduce el código que te ha dado tu empresa.":"Enter the code your company gave you.",
 "Código de acceso":"Access code","Entrar":"Enter","Código no válido. Pídeselo a tu DSP.":"Invalid code. Ask your DSP.",
 "¿No tienes código? Pídeselo a tu DSP.":"No code? Ask your DSP.","Cambiar código de empresa":"Change company code",
 "La dirección no está completa":"The address is incomplete","Llama al cliente desde la aplicación.":"Call the customer through the app.",
@@ -599,12 +616,44 @@ const dspInfo=c=>DSPS[hsh('da:'+norm(c))]||null;
 const activo=d=>!!(d&&d.on&&new Date().toISOString().slice(0,10)<=d.hasta);
 const dspOf=c=>{const d=dspInfo(c);return activo(d)?d.n:null};
 let dsp=dspOf(store.get('da-code'));
+const PLANS=[[["Básico","أساسي"],["Hasta 20 conductores","حتى 20 سائقًا"],39],[["Pro","احترافي"],["Hasta 60 conductores","حتى 60 سائقًا"],79],[["Empresa","مؤسسة"],["Conductores ilimitados","عدد غير محدود من السائقين"],129]];
+function plans(){
+panel.innerHTML=`<h3>${L(T.plansT)}</h3><p class="sub">${L(T.plansS)}</p><div class="plans">${PLANS.map((p,i)=>`<div class="plan"><b>${L(p[0])}</b><span>${L(p[1])}</span><div class="pr">${p[2]} <small>${L(T.perMonth)}</small></div><button class="nfb" data-pl="${i}">${L(T.choose)}</button></div>`).join('')}</div><button class="close" id="cl" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L(T.cancel)}</button>`;
+sheet.classList.add('on');panel.scrollTop=0;
+panel.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>planForm(+b.dataset.pl));
+}
+function planForm(i){
+const p=PLANS[i];
+panel.innerHTML=`<div class="cat">${L(p[0])} · ${p[2]} ${L(T.perMonth)}</div><h3>${L(T.formT)}</h3><div class="rf" id="pf">
+<label class="lbl" for="pc">${L(T.company)}</label><input class="search" id="pc" style="margin:0" autocomplete="organization">
+<label class="lbl" for="pn">${L(T.yourName)}</label><input class="search" id="pn" style="margin:0" autocomplete="name">
+<label class="lbl" for="pt">${L(T.phone)}</label><input class="search" id="pt" style="margin:0" type="tel" autocomplete="tel" dir="ltr">
+<label class="lbl" for="pe">${L(T.emailO)}</label><input class="search" id="pe" style="margin:0" type="email" autocomplete="email" dir="ltr">
+<label class="lbl" for="pd">${L(T.drivers)}</label><input class="search" id="pd" style="margin:0" inputmode="numeric">
+<span class="err" id="pr" role="alert"></span><button class="wa" id="ps">${L(T.send)}</button>
+<button class="close" id="cl" style="background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:0">${L(T.cancel)}</button></div>`;
+panel.scrollTop=0;
+const g=id=>document.getElementById(id),ps=g('ps'),pr=g('pr');
+ps.onclick=async()=>{
+const d={Plan:p[0][0]+' ('+p[2]+' €/mes)',Empresa:g('pc').value.trim(),Nombre:g('pn').value.trim(),Telefono:g('pt').value.trim(),Email:g('pe').value.trim()||'-',Conductores:g('pd').value.trim()||'-',Idioma:lang.toUpperCase()};
+if(!d.Empresa||!d.Nombre||!d.Telefono){pr.textContent=S(T.needFields);return}
+pr.textContent='';ps.disabled=true;ps.textContent=S(T.sending);
+const tm=(u,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
+let ok=false;
+if(/netlify\.app$/.test(location.hostname)){try{ok=(await tm('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'contratar',...d}).toString()})).ok}catch(e){}}
+try{const r=await tm('https://ntfy.sh/da-q8tt9tc0terk73r98p',{method:'POST',headers:{Title:'Nuevo cliente: '+d.Empresa,Tags:'moneybag',Priority:'high'},body:'Plan '+d.Plan+'\nContacto en Netlify > Forms > contratar'});ok=ok||r.ok}catch(e){}
+if(ok){g('pf').innerHTML=`<div class="done">✓</div><p class="sent">${L(T.thanks)}</p><button class="close" id="cl">${L(T.ok)}</button>`}
+else{ps.disabled=false;ps.textContent=S(T.send);pr.textContent=S(T.failReq)}
+};
+g('pc').focus();
+}
 function lock(){
 back.classList.remove('on');
 app.innerHTML=`<div class="lock"><svg class="lk" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b1f4d"/><text x="50" y="64" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" font-family="Arial Black,Arial,sans-serif" letter-spacing="-2">D<tspan fill="#5b95ff">A</tspan></text><path d="M24 76h52" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/></svg>
 ${dspInfo(store.get('da-code'))?`<h2>${L(T.expT)}</h2><p class="sub">${L(T.expS)}</p>`:`<h2>${L(T.lockT)}</h2><p class="sub">${L(T.lockS)}</p>`}
 <form id="lf" class="form"><input class="search" id="lc" style="margin:0;text-align:center;font-size:20px;letter-spacing:2px;text-transform:uppercase" placeholder="${L(T.codePh)}" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr">
-<span class="err" id="le" role="alert"></span><button class="wa" type="submit">${L(T.enter)}</button></form><p class="note" style="text-align:center">${L(T.noCode)}</p></div>`;
+<span class="err" id="le" role="alert"></span><button class="wa" type="submit">${L(T.enter)}</button></form><p class="note" style="text-align:center">${L(T.noCode)}</p><button class="nfb plansb" id="gp">${L(T.getCode)} ${L(T.seePlans)}</button></div>`;
+document.getElementById('gp').onclick=plans;
 const f=document.getElementById('lf'),i=document.getElementById('lc'),er=document.getElementById('le');
 i.oninput=()=>{er.textContent=''};
 f.onsubmit=e=>{e.preventDefault();const di=dspInfo(i.value),d=dspOf(i.value);if(!d){er.textContent=S(di?T.expS:T.badCode);i.focus();return}store.set('da-code',norm(i.value));dsp=d;route()};
