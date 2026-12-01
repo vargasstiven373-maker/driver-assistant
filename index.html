@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Driver Assistant</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%230b1f4d%22/%3E%3Ctext%20x%3D%2250%22%20y%3D%2264%22%20text-anchor%3D%22middle%22%20font-size%3D%2244%22%20font-weight%3D%22800%22%20fill%3D%22%23fff%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20letter-spacing%3D%22-2%22%3ED%3Ctspan%20fill%3D%22%235b95ff%22%3EA%3C/tspan%3E%3C/text%3E%3Cpath%20d%3D%22M24%2076h52%22%20stroke%3D%22%2316a34a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="Driver Assistant">
+<meta name="theme-color" content="#0b1f4d">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, calm, roadside-helpful; a tool for drivers mid-shift
+   IDEA: a dashboard of road signs: each problem is a sign you tap
+   PICTURE: the working app itself: big sign-like buttons, tabs, step cards
+   COLOUR and TYPE: deep route navy, signal blue, check green; Barlow Condensed signage + Barlow; Noto Kufi Arabic
+   LAYOUT: one phone-width column, sticky header with back + language switch, bottom sheet for steps */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3fb,#07122b);--card:light-dark(#fff,#0f1f45);--ink:light-dark(#0b1a3a,#e9efff);
+--mute:light-dark(#53627f,#9fb0d6);--navy:#0b1f4d;--blue:#1e6bff;--green:#16a34a;--red:#e0262b;--line:light-dark(#d9e2f2,#1f3363)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body,html[lang=ar] button,html[lang=ar] input,html[lang=ar] textarea,html[lang=ar] .wa,html[lang=ar] .nfb,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] h4,html[lang=ar] .big b{font-family:"Noto Kufi Arabic",sans-serif}
+html[lang=ar] h2{font-size:28px;line-height:1.35}html[lang=ar] .big b{font-size:21px;line-height:1.35}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:10px max(3vw,10px)}
+header h1{margin:0;font:800 clamp(17px,4.6vw,26px)/1 "Barlow Condensed",sans-serif!important;letter-spacing:.3px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1 span{color:#6ea0ff}
+.back{width:44px;height:44px;border-radius:12px;border:0;background:#1a3270;color:#fff;font-size:22px;cursor:pointer;display:none}
+.back.on{display:block}
+.logo{width:34px;height:34px;flex:none}
+html[dir=rtl] .back{transform:scaleX(-1)}
+.lang{display:flex;background:#1a3270;border-radius:12px;padding:3px;gap:3px}
+.lang button{min-width:36px;height:36px;border:0;border-radius:9px;background:transparent;color:#cfdcff;font-weight:700;font-size:15px;cursor:pointer;padding:0 6px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.lang .a{font-family:"Noto Kufi Arabic",sans-serif!important}
+main{max-width:720px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+h2{font:800 34px/1.05 "Barlow Condensed",sans-serif;margin:6px 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px}
+.home{display:grid;gap:14px}
+.big{display:flex;align-items:center;gap:16px;padding:20px;border-radius:20px;border:0;text-align:start;color:#fff;cursor:pointer;font:inherit;box-shadow:0 8px 20px -10px #0b1f4d99;min-height:112px}
+.big b{display:block;font:800 26px/1.05 "Barlow Condensed",sans-serif}
+.big small{opacity:.85;font-size:15px}
+.big svg{flex:none;width:64px;height:64px}
+.b1{background:linear-gradient(135deg,#d6262c,#a5141a)}.b2{background:linear-gradient(135deg,#1e6bff,#0c43c4)}.b3{background:linear-gradient(135deg,#0b1f4d,#183a8a)}.b4{background:linear-gradient(135deg,#16a34a,#0f7a3a)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--card);padding:6px;border-radius:16px;border:1px solid var(--line);margin-bottom:14px}
+.tab{min-height:52px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:700 16px/1.1 "Barlow Condensed",sans-serif;cursor:pointer;padding:6px}
+.tab[aria-selected=true]{background:var(--blue);color:#fff}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+.list{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 17px/1.35 Barlow,sans-serif;text-align:start;cursor:pointer}
+.item i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e0262b18;color:var(--red);font-style:normal;font-weight:800}
+.item::after{content:"›";font-size:26px;color:var(--mute);margin-inline-start:auto}
+html[dir=rtl] .item::after{content:"‹"}
+.urg{border-color:var(--red)}
+.item i.n{background:#1e6bff1f;color:var(--blue)}.item.go i.n{background:#16a34a22;color:var(--green)}
+.gh{font:800 20px/1.25 "Barlow Condensed",sans-serif;margin:16px 0 8px;color:var(--blue)}
+html[lang=ar] .gh{font-family:"Noto Kufi Arabic",sans-serif;font-size:17px}
+.form{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lbl{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus-visible,.wa:focus-visible{outline:3px solid #6ea0ff;outline-offset:2px}
+.wa{display:grid;place-items:center;min-height:50px;border-radius:14px;background:#16a34a;color:#fff;font:700 18px "Barlow Condensed",sans-serif;text-decoration:none}
+.form .close{margin-top:0;background:var(--navy)}
+.nf{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px;border-radius:16px;border:1.5px dashed var(--blue);background:var(--card)}
+.nf b{display:block;font-size:17px}.nf span{color:var(--mute);font-size:15px}
+.nfb{min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:700 17px "Barlow Condensed",sans-serif;cursor:pointer}
+.rf{display:grid;gap:10px}.fb{display:grid;gap:10px}.fb[hidden]{display:none}.wa:disabled{opacity:.7}button.wa{border:0;cursor:pointer;width:100%}.done{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:800;margin:10px auto 0}.sent{text-align:center;font-weight:700;font-size:18px;margin:6px 0}.rf .wa{background:var(--blue)}.err{color:var(--red);font-size:14px;font-weight:600}.err:empty{display:none}
+button:focus-visible,input:focus-visible{outline:3px solid #6ea0ff;outline-offset:2px}
+.sheet{position:fixed;inset:0;z-index:10;background:#020a1fb3;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:var(--card);width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px max(4vw,16px) 28px;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+.panel h3{font:800 28px/1.2 "Barlow Condensed",sans-serif;margin:4px 0 14px}
+html[lang=ar] .panel h3{font-size:22px;line-height:1.5}
+.cat{color:var(--blue);font-weight:700;font-size:14px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--bg)}
+ol.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.warn{margin-top:14px;padding:12px 14px;border-radius:12px;background:#e0262b16;border:1px solid #e0262b55;font-weight:600}
+.close{margin-top:16px;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:700 18px "Barlow Condensed",sans-serif;cursor:pointer}
+.time{display:grid;gap:12px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ph h4{margin:0 0 8px;font:800 22px/1.2 "Barlow Condensed",sans-serif;display:flex;gap:10px;align-items:center}
+.ph h4 em{font-style:normal;background:var(--navy);color:#fff;border-radius:8px;padding:2px 8px;font-size:15px;white-space:nowrap}
+.chk{display:flex;gap:10px;align-items:center;cursor:pointer;margin:6px 0}
+.chk input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.rules{display:grid;gap:10px}
+.rule{display:grid;grid-template-columns:54px minmax(0,1fr) 36px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.rule svg{width:54px;height:54px}
+.rule b{display:block;font-size:17px;line-height:1.35}
+.ok{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+.goal{margin-top:16px;border-radius:20px;padding:20px;background:linear-gradient(135deg,#0b1f4d,#1a3a8f);color:#fff;display:flex;align-items:center;gap:16px}
+.goal .n{font:800 clamp(54px,14vw,80px)/.9 "Barlow Condensed",sans-serif!important;color:#ffd23f}
+.goal p{margin:0;font-weight:600}
+.goal .t{color:#ffd23f;font-weight:800;font-size:24px}
+</style>
+</head>
+<body>
+<header><button class="back" id="back">←</button><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#163a8a"/><text x="50" y="64" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" font-family="Arial Black,Arial,sans-serif" letter-spacing="-2">D<tspan fill="#8fb6ff">A</tspan></text><path d="M24 76h52" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/></svg><h1>Driver <span>Assistant</span></h1>
+<div class="lang" role="group" aria-label="Idioma / Language / اللغة"><button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="ar" class="a">عربي</button></div></header>
+<main id="app"></main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+<script>
+{
+const T={
+nf:["¿No encuentras tu problema?","لم تجد مشكلتك؟"],nfS:["Pide que lo añadamos a la app.","اطلب منا إضافتها إلى التطبيق."],
+req:["Solicitar que lo añadan","طلب إضافتها"],reqT:["Solicitar un problema nuevo","طلب إضافة مشكلة جديدة"],
+ptype:["Tipo de problema","نوع المشكلة"],other:["Otro","أخرى"],desc:["Describe el problema","صف المشكلة"],
+descPh:["Ej.: el cliente no abre la puerta del garaje…","مثال: العميل لا يفتح باب المرآب…"],
+nm:["Tu nombre (opcional)","اسمك (اختياري)"],send:["Enviar","إرسال"],sending:["Enviando…","جارٍ الإرسال…"],
+sent:["¡Enviado! Gracias, lo revisaremos.","تم الإرسال! شكرًا، سنراجعه."],
+fail:["No se ha podido enviar ahora. Ábrelo en tu correo o copia el texto:","تعذّر الإرسال الآن. افتحه في بريدك أو انسخ النص:"],
+openMail:["Abrir en el correo","فتح في البريد"],
+mailHint:["Se abrirá tu app de correo con el mensaje listo: solo pulsa Enviar. Si no se abre, copia el texto y mándalo a:","سيفتح تطبيق البريد والرسالة جاهزة: فقط اضغط إرسال. إذا لم يفتح، انسخ النص وأرسله إلى:"],
+needDesc:["Escribe primero el problema.","اكتب المشكلة أولًا."],cancel:["Cancelar","إلغاء"],
+dud:["Consulta sobre dudas laborales","استفسارات حول العمل"],dudS:["Salario, horarios, procesos…","الراتب، المواعيد، الإجراءات…"],
+dudSub:["Salario, horarios, procesos… Escribe tu duda y envíasela a tu DSP.","الراتب، المواعيد، الإجراءات… اكتب سؤالك وأرسله إلى مسؤول DSP."],
+topic:["Tema","الموضوع"],yourQ:["Tu duda","سؤالك"],ph:["Escribe aquí tu pregunta…","اكتب سؤالك هنا…"],
+wa:["Enviar por WhatsApp","إرسال عبر واتساب"],copy:["Copiar texto","نسخ النص"],copied:["Copiado","تم النسخ"],
+hi:["Hola, tengo una duda sobre","مرحبًا، لدي سؤال حول"],waHint:["WhatsApp se abrirá para que elijas el contacto de tu DSP.","سيفتح واتساب لتختار جهة اتصال مسؤول DSP."],
+procTap:["Toca un tema para ver los pasos.","اضغط على موضوع لترى الخطوات."],
+need:["¿Qué necesitas?","ماذا تحتاج؟"],pick:["Elige un apartado.","اختر قسمًا."],
+prob:["Problemas durante el día","مشاكل خلال اليوم"],probS:["Paquete · Furgoneta · Dirección","طرد · شاحنة · عنوان"],
+proc:["Procesos a seguir durante la jornada","الإجراءات خلال يوم العمل"],procS:["Del inicio al fin de la jornada","من بداية اليوم إلى نهايته"],
+ment:["Uso de Mentor","استخدام Mentor"],mentS:["Normas y objetivo FICO 810","القواعد وهدف FICO 810"],
+tap:["Toca el problema para ver qué hacer.","اضغط على المشكلة لترى ماذا تفعل."],
+tabs:{paquete:["Paquete","طرد"],furgoneta:["Furgoneta","الشاحنة"],direccion:["Dirección","العنوان"]},
+search:["Buscar problema…","ابحث عن مشكلة…"],none:["Sin resultados.","لا توجد نتائج."],
+warn:["Tu seguridad primero. Si hay peligro o heridos, llama al 112.","سلامتك أولًا. إذا كان هناك خطر أو مصابون، اتصل بـ 112."],
+ok:["Entendido","فهمت"],mark:["Marca cada paso al hacerlo.","ضع علامة على كل خطوة عند إنجازها."],
+reset:["Empezar día nuevo (borrar marcas)","بدء يوم جديد (مسح العلامات)"],
+note:["Pasos de ejemplo: ajústalos a los procesos de tu empresa.","خطوات على سبيل المثال: عدّلها حسب إجراءات شركتك."],
+mTitle:["Uso correcto de Mentor","الاستخدام الصحيح لتطبيق Mentor"],
+goal:["Objetivo","الهدف"],goalT:["Conseguir un FICO de 810","تحقيق درجة FICO تبلغ 810"],back:["Volver","رجوع"]};
+
+const P={
+paquete:{t:["Problemas con un paquete","مشاكل في طرد"],items:[
+[["No lee el código QR","لا يقرأ رمز QR"],[
+["Limpia la etiqueta y la cámara; prueba con más luz.","نظّف الملصق والكاميرا، وجرّب بإضاءة أكثر."],
+["Introduce el código a mano en la app.","أدخل الرمز يدويًا في التطبيق."],
+["Si sigue sin leer, haz foto de la etiqueta.","إذا استمرت المشكلة، صوّر الملصق."],
+["Avisa al DSP con la foto antes de seguir.","أبلغ مسؤول DSP بالصورة قبل المتابعة."]]],
+[["La dirección es distinta a la que sale en la aplicación","العنوان مختلف عن الذي يظهر في التطبيق"],[
+["No entregues todavía.","لا تسلّم الطرد بعد."],
+["Haz foto de la etiqueta del paquete.","صوّر ملصق الطرد."],
+["Compara con la dirección de la app y llama al cliente si tienes su número.","قارن مع العنوان في التطبيق، واتصل بالعميل إذا كان لديك رقمه."],
+["Avisa al DSP y espera su indicación.","أبلغ مسؤول DSP وانتظر تعليماته."]]],
+[["No puedo marcar la entrega","لا أستطيع تسجيل التسليم"],[
+["Comprueba cobertura y que la app esté actualizada.","تحقق من التغطية ومن أن التطبيق محدَّث."],
+["Cierra y vuelve a abrir la app.","أغلق التطبيق وافتحه من جديد."],
+["Haz foto del paquete entregado y anota la hora.","صوّر الطرد المسلَّم وسجّل الوقت."],
+["Avisa al DSP para que la marquen ellos.","أبلغ مسؤول DSP ليسجّل التسليم بنفسه."]]],
+[["No puedo marcar el reintento","لا أستطيع تسجيل إعادة المحاولة"],[
+["Comprueba cobertura y reinicia la app.","تحقق من التغطية وأعد تشغيل التطبيق."],
+["Haz foto de la puerta / dirección como prueba de que pasaste.","صوّر الباب أو العنوان كدليل على مرورك."],
+["Anota la hora del intento.","سجّل وقت المحاولة."],
+["Avisa al DSP para registrar el reintento.","أبلغ مسؤول DSP لتسجيل إعادة المحاولة."]]],
+[["El cliente dice que no ha pedido nada","العميل يقول إنه لم يطلب شيئًا"],[
+["No dejes el paquete.","لا تترك الطرد."],
+["Confirma nombre y dirección de la etiqueta con el cliente.","تأكد مع العميل من الاسم والعنوان على الملصق."],
+["Marca la incidencia en la app (rechazado) si es posible.","سجّل الحادثة في التطبيق (مرفوض) إن أمكن."],
+["Avisa al DSP y devuelve el paquete a la furgoneta.","أبلغ مسؤول DSP وأعد الطرد إلى الشاحنة."]]],
+[["Solicitan cambio de dirección","يطلبون تغيير العنوان"],[
+["No cambies la dirección por tu cuenta.","لا تغيّر العنوان بنفسك."],
+["Pide al cliente que lo solicite por el canal oficial.","اطلب من العميل أن يطلب ذلك عبر القناة الرسمية."],
+["Avisa al DSP y espera confirmación antes de llevarlo.","أبلغ مسؤول DSP وانتظر التأكيد قبل توصيله."]]],
+[["Solicitan cancelar el paquete","يطلبون إلغاء الطرد"],[
+["No canceles ni te quedes el paquete sin orden.","لا تلغِ الطرد ولا تحتفظ به دون أمر."],
+["Indica al cliente que lo pida por el canal oficial.","أخبر العميل أن يطلب ذلك عبر القناة الرسمية."],
+["Avisa al DSP y sigue sus instrucciones.","أبلغ مسؤول DSP واتبع تعليماته."]]]]},
+furgoneta:{t:["Problemas con la furgoneta","مشاكل في الشاحنة"],items:[
+[["Me he quedado atascado","علقتُ بالشاحنة"],[
+["Para el motor si hay riesgo; no fuerces el embrague.","أوقف المحرك إذا كان هناك خطر، ولا تُجهد القابض."],
+["Ponte el chaleco y señaliza si estás en la vía.","ارتدِ السترة العاكسة وضع الإشارات إذا كنت على الطريق."],
+["Avisa al DSP con tu ubicación.","أبلغ مسؤول DSP بموقعك."],
+["Si no puedes salir, pide grúa.","إذا لم تستطع الخروج، اطلب ونشًا (رافعة)."]],1],
+[["He pinchado una rueda","ثُقب أحد الإطارات"],[
+["Para en un sitio seguro y pon los warnings.","توقف في مكان آمن وشغّل أضواء التحذير."],
+["Chaleco puesto y triángulos colocados.","ارتدِ السترة وضع مثلثات التحذير."],
+["Avisa al DSP con ubicación y foto.","أبلغ مسؤول DSP بالموقع مع صورة."],
+["Cambia la rueda solo si es seguro y tienes herramientas.","غيّر الإطار فقط إذا كان ذلك آمنًا ولديك الأدوات."]],1],
+[["No tengo herramientas para cambiar la rueda","ليست لدي أدوات لتغيير الإطار"],[
+["Quédate en sitio seguro y señalizado.","ابقَ في مكان آمن ومُعلَّم بالإشارات."],
+["Avisa al DSP con tu ubicación.","أبلغ مسؤول DSP بموقعك."],
+["Pide asistencia en carretera / grúa.","اطلب المساعدة على الطريق أو ونشًا."]]],
+[["La furgoneta da fallo de motor","الشاحنة تُظهر عطلًا في المحرك"],[
+["Si el testigo es rojo, para en cuanto sea seguro.","إذا كانت لمبة التحذير حمراء، توقف فور أن يكون ذلك آمنًا."],
+["Apaga el motor y haz foto del cuadro.","أطفئ المحرك وصوّر لوحة العدادات."],
+["Avisa al DSP antes de seguir circulando.","أبلغ مسؤول DSP قبل متابعة القيادة."]],1],
+[["Ha subido la temperatura del motor","ارتفعت حرارة المحرك"],[
+["Para en sitio seguro y apaga el motor.","توقف في مكان آمن وأطفئ المحرك."],
+["No abras el tapón del radiador en caliente.","لا تفتح غطاء المبرّد وهو ساخن."],
+["Avisa al DSP con foto del cuadro.","أبلغ مسؤول DSP مع صورة لوحة العدادات."],
+["Espera instrucciones o asistencia.","انتظر التعليمات أو المساعدة."]],1],
+[["Necesito una grúa","أحتاج إلى ونش (رافعة)"],[
+["Ponte a salvo, chaleco y triángulos.","ابقَ في أمان، وارتدِ السترة وضع المثلثات."],
+["Avisa al DSP con tu ubicación exacta.","أبلغ مسؤول DSP بموقعك بالضبط."],
+["Llama a la asistencia de la furgoneta (seguro).","اتصل بخدمة المساعدة الخاصة بالشاحنة (التأمين)."],
+["Asegura los paquetes mientras esperas.","احمِ الطرود أثناء الانتظار."]],1],
+[["He tenido un accidente","تعرضتُ لحادث"],[
+["Si hay heridos, llama al 112.","إذا كان هناك مصابون، اتصل بـ 112."],
+["Warnings, chaleco y triángulos.","أضواء التحذير والسترة والمثلثات."],
+["Haz fotos de daños, matrículas y lugar.","صوّر الأضرار ولوحات السيارات والمكان."],
+["Rellena el parte amistoso si procede.","املأ تقرير الحادث الودي إذا لزم الأمر."],
+["Avisa al DSP cuanto antes.","أبلغ مسؤول DSP في أسرع وقت."]],1]]},
+direccion:{t:["Problemas con una dirección","مشاكل في عنوان"],items:[
+[["La dirección no está completa","العنوان غير مكتمل"],[
+["Llama al cliente desde la aplicación.","اتصل بالعميل من خلال التطبيق."],
+["Si no contesta, llama al servicio de asistencia.","إذا لم يرد، اتصل بخدمة المساعدة."],
+["Si no hay solución, márcalo como «No puedo encontrar la dirección».","إذا لم يكن هناك حل، سجّله كـ «لا أستطيع العثور على العنوان»."]]],
+[["La dirección está mal geolocalizada","موقع العنوان غير صحيح على الخريطة"],[
+["Busca la dirección escrita en la etiqueta, no solo el punto del mapa.","ابحث عن العنوان المكتوب على الملصق، وليس فقط النقطة على الخريطة."],
+["Llama al cliente si tienes su número.","اتصل بالعميل إذا كان لديك رقمه."],
+["Avisa al DSP para corregir la ubicación.","أبلغ مسؤول DSP لتصحيح الموقع."]]],
+[["En la dirección no vive el cliente","العميل لا يسكن في هذا العنوان"],[
+["No dejes el paquete a otra persona sin autorización.","لا تترك الطرد مع شخص آخر دون إذن."],
+["Haz foto del buzón / portal.","صوّر صندوق البريد أو المدخل."],
+["Marca la incidencia y avisa al DSP.","سجّل الحادثة وأبلغ مسؤول DSP."]]],
+[["No puedo acceder porque el camino es inseguro","لا أستطيع الوصول لأن الطريق غير آمن"],[
+["No entres. Tu seguridad va primero.","لا تدخل. سلامتك أولًا."],
+["Haz foto del acceso si puedes.","صوّر المدخل إن أمكن."],
+["Llama al cliente para quedar en un punto seguro.","اتصل بالعميل للالتقاء في مكان آمن."],
+["Avisa al DSP y marca la incidencia.","أبلغ مسؤول DSP وسجّل الحادثة."]],1],
+[["Faltan datos en el paquete","بيانات ناقصة في الطرد"],[
+["Haz foto de la etiqueta.","صوّر الملصق."],
+["Revisa la app por si hay más información.","راجع التطبيق لعلّ فيه معلومات إضافية."],
+["Avisa al DSP antes de intentar la entrega.","أبلغ مسؤول DSP قبل محاولة التسليم."]]],
+[["El cliente no corresponde con el titular del paquete","العميل ليس صاحب الطرد"],[
+["Comprueba el nombre de la etiqueta.","تحقق من الاسم على الملصق."],
+["Entrega solo si está autorizado (vecino, familiar) según las normas.","سلّم فقط لشخص مخوَّل (جار، فرد من العائلة) حسب القواعد."],
+["Si dudas, no entregues y avisa al DSP.","إذا شككت، لا تسلّم وأبلغ مسؤول DSP."]]]]}};
+
+const PROC=[
+{t:["Uso correcto del Mentor","الاستخدام الصحيح لـ Mentor"],g:[
+[["Cómo generar un buen FICO","كيف تحصل على FICO جيد"],[
+["Respeta siempre los límites de velocidad.","احترم دائمًا حدود السرعة."],
+["No uses el móvil mientras conduces.","لا تستخدم الهاتف أثناء القيادة."],
+["Frena y acelera de forma suave.","افرمل وتسارع بهدوء."],
+["Toma las curvas despacio.","خذ المنعطفات ببطء."]]],
+[["Cómo hacer que cuente el viaje","كيف تجعل الرحلة تُحتسب"],[
+["Inicia sesión en Mentor antes de mover la furgoneta.","سجّل الدخول إلى Mentor قبل تحريك الشاحنة."],
+["Lleva el móvil con batería, datos y ubicación activados.","احرص على أن يكون الهاتف مشحونًا والبيانات والموقع مفعّلة."],
+["No cierres la app durante la ruta.","لا تغلق التطبيق أثناء الجولة."],
+["Al terminar, comprueba que el viaje aparece registrado.","عند الانتهاء، تأكد من أن الرحلة ظهرت مسجّلة."]]],
+[["Ponerlo al inicio y quitarlo al final","شغّله في البداية وأوقفه في النهاية"],[
+["Actívalo siempre antes de comenzar la ruta.","فعّله دائمًا قبل بدء الجولة."],
+["Desactívalo solo al terminar la jornada, con la furgoneta aparcada.","أوقفه فقط عند نهاية اليوم والشاحنة متوقفة."]]],
+[["Cómo mejorar sobre los fallos","كيف تتحسن من الأخطاء"],[
+["Revisa en la app los eventos de cada viaje.","راجع في التطبيق أحداث كل رحلة."],
+["Identifica qué fallo se repite (velocidad, frenazos, móvil…).","حدّد الخطأ الذي يتكرر (السرعة، الفرملة، الهاتف…)."],
+["Céntrate en corregir ese fallo en los siguientes días.","ركّز على تصحيح هذا الخطأ في الأيام التالية."],
+["Si tienes dudas, pide consejo a tu DSP.","إذا كانت لديك أسئلة، اطلب النصيحة من مسؤول DSP."]]]]},
+{t:["Marcar correctamente las entregas","تسجيل التسليمات بشكل صحيح"],g:[[null,[
+["Marca la entrega tal como se ha hecho (en mano, buzón, vecino…).","سجّل التسليم كما تم فعلًا (باليد، صندوق البريد، الجار…)."],
+["Las entregas alternativas (vecino, lugar seguro) respáldalas con un SMS al cliente.","التسليمات البديلة (جار، مكان آمن) أكّدها برسالة SMS إلى العميل."],
+["Si la entrega pide foto, hazla bien: nítida, con el paquete y la puerta o el lugar visibles.","إذا طُلبت صورة للتسليم، التقطها جيدًا: واضحة، ويظهر فيها الطرد والباب أو المكان."]]]]},
+{t:["Marcar reintentos correctamente","تسجيل إعادة المحاولة بشكل صحيح"],g:[[null,[
+["Antes de marcar el reintento, intenta contactar con el cliente.","قبل تسجيل إعادة المحاولة، حاول التواصل مع العميل."],
+["Si es la segunda vez, hay que volver a ir al sitio.","إذا كانت المرة الثانية، يجب الذهاب إلى المكان مرة أخرى."],
+["Negocio cerrado por su hora de descanso: no lo marques, vuelve más tarde.","متجر مغلق بسبب وقت الاستراحة: لا تسجّله، وارجع لاحقًا."]]]]},
+{t:["Paquetes incompletos","طرود ناقصة"],g:[[null,[
+["Contacta con el cliente.","تواصل مع العميل."],
+["Si no contesta, llama al servicio de asistencia.","إذا لم يرد، اتصل بخدمة المساعدة."],
+["Después, habla con tu DSP.","بعد ذلك، تحدث مع مسؤول DSP."]]]]},
+{t:["Qué hacer en caso de siniestro o avería","ماذا تفعل في حالة حادث أو عطل"],w:1,g:[[null,[
+["Señaliza la vía de forma segura: warnings, chaleco y triángulos.","ضع الإشارات على الطريق بأمان: أضواء التحذير والسترة والمثلثات."],
+["Habla con tu DSP para comunicárselo.","تحدث مع مسؤول DSP لإبلاغه."],
+["Si es avería: llama a la grúa.","إذا كان عطلًا: اتصل بالونش (الرافعة)."],
+["Si es siniestro: haz un parte amistoso si hay conformidad; si no, llama a la policía.","إذا كان حادثًا: املأ تقرير الحادث الودي إذا كان هناك اتفاق؛ وإلا اتصل بالشرطة."]]]]},
+{t:["Cómo rellenar el parte amistoso","كيف تملأ تقرير الحادث الودي"],g:[[null,[
+["Usa un solo parte para los dos conductores y rellenadlo juntos.","استخدم نموذجًا واحدًا للسائقين واملآه معًا."],
+["Apunta fecha, hora, lugar y si hay heridos o testigos.","اكتب التاريخ والوقت والمكان، وهل هناك مصابون أو شهود."],
+["Cada uno rellena su vehículo (A o B): conductor, matrícula y seguro.","كل واحد يملأ بيانات مركبته (A أو B): السائق ورقم اللوحة والتأمين."],
+["Marca las casillas de circunstancias y escribe cuántas has marcado.","ضع علامة على خانات الظروف واكتب عددها."],
+["Dibuja el croquis del accidente y señala el punto de choque.","ارسم مخطط الحادث وحدّد نقطة الاصطدام."],
+["Firmad los dos solo si estáis de acuerdo; si no, no firmes.","يوقّع الاثنان فقط إذا كنتما متفقين؛ وإلا فلا توقّع."],
+["Cada uno se queda una copia. Haz fotos y envíalas al DSP.","يحتفظ كل واحد بنسخة. التقط صورًا وأرسلها إلى مسؤول DSP."]]]]},
+{t:["Cómo proceder ante una baja laboral o común","ماذا تفعل في حالة إجازة مرضية (حادث عمل أو مرض عادي)"],g:[[null,[
+["Si es por mutua: llama al DSP y ve a la mutua con el volante.","إذا كانت عن طريق التأمين المهني (mutua): اتصل بمسؤول DSP واذهب إلى الـ mutua مع ورقة الإحالة (volante)."],
+["Si estás por ETT: comunícalo y ve a la ETT que te corresponda.","إذا كنت تعمل عبر وكالة توظيف مؤقت (ETT): أبلغهم واذهب إلى الـ ETT الخاصة بك."]]]]},
+{t:["Fichajes","تسجيل الحضور"],g:[[null,[
+["Ficha siempre al empezar la jornada.","سجّل الحضور دائمًا عند بداية اليوم."],
+["Ficha siempre al finalizar la jornada.","سجّل الانصراف دائمًا عند نهاية اليوم."],
+["Si se te olvida, avisa a tu DSP ese mismo día.","إذا نسيت، أبلغ مسؤول DSP في اليوم نفسه."]]]]},
+{t:["Consulta sobre dudas laborales","استفسارات حول العمل"],go:"dudas"}];
+
+const CATS=[["Salario","الراتب"],["Horarios","المواعيد"],["Vacaciones","الإجازات"],["Procesos","الإجراءات"],["Contrato","العقد"],["Otro","أخرى"]];
+
+const ic={
+speed:'<svg viewBox="0 0 54 54"><path d="M7 38a20 20 0 1 1 40 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M27 36 39 18" stroke="#e0262b" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="37" r="5" fill="currentColor"/></svg>',
+phone:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="#e0262b" stroke-width="5"/><rect x="19" y="13" width="16" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M11 43 43 11" stroke="#e0262b" stroke-width="5"/></svg>',
+brake:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="#e0262b" stroke-width="5"/><path d="M15 30h24l-3-9H18z" fill="currentColor"/><circle cx="19" cy="33" r="3" fill="currentColor"/><circle cx="35" cy="33" r="3" fill="currentColor"/><path d="M11 43 43 11" stroke="#e0262b" stroke-width="5"/></svg>',
+curve:'<svg viewBox="0 0 54 54"><path d="M27 5 51 47H3z" fill="#fff" stroke="#e0262b" stroke-width="5" stroke-linejoin="round"/><path d="M24 40V31q0-6 7-6h4" fill="none" stroke="#0b1a3a" stroke-width="4"/><path d="M33 20l6 5-6 5" fill="#0b1a3a"/></svg>',
+power:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="#0b1f4d"/><path d="M19 19a12 12 0 1 0 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M27 13v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+clip:'<svg viewBox="0 0 54 54"><rect x="10" y="8" width="34" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><rect x="20" y="4" width="14" height="8" rx="2" fill="currentColor"/><path d="M17 22h20M17 30h12" stroke="currentColor" stroke-width="3"/><path d="M26 40l6 6 12-14" fill="none" stroke="#1e6bff" stroke-width="5" stroke-linecap="round"/></svg>'};
+
+const RULES=[
+["speed",["Respetar los límites de velocidad","احترام حدود السرعة"]],
+["phone",["Evitar distracciones","تجنب المشتتات"]],
+["brake",["Evitamos frenazos bruscos y acelerones bruscos","نتجنب الفرملة والتسارع المفاجئ"]],
+["curve",["En las curvas vamos despacio","في المنعطفات نقود ببطء"]],
+["power",["Iniciar siempre Mentor antes de comenzar la ruta","ابدأ دائمًا تطبيق Mentor قبل بدء الجولة"]],
+["clip",["Verificar que el viaje cuenta cuando lo apagamos","تأكد من أن الرحلة تُحتسب عند إيقاف التطبيق"]]];
+
+const EN={
+"La dirección no está completa":"The address is incomplete","Llama al cliente desde la aplicación.":"Call the customer through the app.",
+"Si no hay solución, márcalo como «No puedo encontrar la dirección».":"If there's no solution, mark it as “Can't find the address”.",
+"Enviar":"Send","Enviando…":"Sending…","¡Enviado! Gracias, lo revisaremos.":"Sent! Thanks, we'll review it.",
+"No se ha podido enviar ahora. Ábrelo en tu correo o copia el texto:":"Couldn't send right now. Open it in your email or copy the text:",
+"Abrir en el correo":"Open in email",
+"¿No encuentras tu problema?":"Can't find your problem?","Pide que lo añadamos a la app.":"Ask us to add it to the app.",
+"Solicitar que lo añadan":"Request it","Solicitar un problema nuevo":"Request a new problem","Tipo de problema":"Problem type",
+"Describe el problema":"Describe the problem","Ej.: el cliente no abre la puerta del garaje…":"E.g. the customer won't open the garage door…",
+"Tu nombre (opcional)":"Your name (optional)","Enviar por correo":"Send by email",
+"Se abrirá tu app de correo con el mensaje listo: solo pulsa Enviar. Si no se abre, copia el texto y mándalo a:":"Your email app will open with the message ready: just tap Send. If it doesn't open, copy the text and send it to:",
+"Escribe primero el problema.":"Write the problem first.","Cancelar":"Cancel",
+"Consulta sobre dudas laborales":"Work questions","Salario, horarios, procesos…":"Pay, schedules, procedures…",
+"Salario, horarios, procesos… Escribe tu duda y envíasela a tu DSP.":"Pay, schedules, procedures… Write your question and send it to your DSP.",
+"Tema":"Topic","Tu duda":"Your question","Escribe aquí tu pregunta…":"Type your question here…",
+"Enviar por WhatsApp":"Send via WhatsApp","Copiar texto":"Copy text","Copiado":"Copied","Hola, tengo una duda sobre":"Hi, I have a question about",
+"WhatsApp se abrirá para que elijas el contacto de tu DSP.":"WhatsApp will open so you can pick your DSP's contact.",
+"Toca un tema para ver los pasos.":"Tap a topic to see the steps.","Procesos a seguir durante la jornada":"Procedures during the shift",
+"Salario":"Pay","Horarios":"Schedule","Vacaciones":"Holidays","Procesos":"Procedures","Contrato":"Contract","Otro":"Other",
+"Uso correcto del Mentor":"Correct use of Mentor","Cómo generar un buen FICO":"How to get a good FICO score",
+"Respeta siempre los límites de velocidad.":"Always respect the speed limits.","No uses el móvil mientras conduces.":"Don't use your phone while driving.",
+"Frena y acelera de forma suave.":"Brake and accelerate smoothly.","Toma las curvas despacio.":"Take bends slowly.",
+"Cómo hacer que cuente el viaje":"How to make the trip count","Inicia sesión en Mentor antes de mover la furgoneta.":"Log in to Mentor before moving the van.",
+"Lleva el móvil con batería, datos y ubicación activados.":"Keep your phone charged, with data and location turned on.",
+"No cierres la app durante la ruta.":"Don't close the app during the route.","Al terminar, comprueba que el viaje aparece registrado.":"When you finish, check that the trip shows as recorded.",
+"Ponerlo al inicio y quitarlo al final":"Turn it on at the start, off at the end","Actívalo siempre antes de comenzar la ruta.":"Always turn it on before starting the route.",
+"Desactívalo solo al terminar la jornada, con la furgoneta aparcada.":"Turn it off only at the end of the shift, with the van parked.",
+"Cómo mejorar sobre los fallos":"How to improve on mistakes","Revisa en la app los eventos de cada viaje.":"Review each trip's events in the app.",
+"Identifica qué fallo se repite (velocidad, frenazos, móvil…).":"Spot which mistake keeps repeating (speed, harsh braking, phone…).",
+"Céntrate en corregir ese fallo en los siguientes días.":"Focus on fixing that mistake over the next few days.","Si tienes dudas, pide consejo a tu DSP.":"If you're unsure, ask your DSP for advice.",
+"Marcar correctamente las entregas":"Marking deliveries correctly",
+"Marca la entrega tal como se ha hecho (en mano, buzón, vecino…).":"Mark the delivery exactly as it was made (in hand, mailbox, neighbour…).",
+"Las entregas alternativas (vecino, lugar seguro) respáldalas con un SMS al cliente.":"Back up alternative deliveries (neighbour, safe place) with an SMS to the customer.",
+"Si la entrega pide foto, hazla bien: nítida, con el paquete y la puerta o el lugar visibles.":"If the delivery asks for a photo, take it properly: sharp, showing the parcel and the door or spot.",
+"Marcar reintentos correctamente":"Marking reattempts correctly","Antes de marcar el reintento, intenta contactar con el cliente.":"Before marking a reattempt, try to contact the customer.",
+"Si es la segunda vez, hay que volver a ir al sitio.":"If it's the second time, you must go back to the address.",
+"Negocio cerrado por su hora de descanso: no lo marques, vuelve más tarde.":"Business closed for its break: don't mark it, come back later.",
+"Paquetes incompletos":"Incomplete parcels","Contacta con el cliente.":"Contact the customer.","Si no contesta, llama al servicio de asistencia.":"If they don't answer, call the support service.",
+"Después, habla con tu DSP.":"Then talk to your DSP.","Qué hacer en caso de siniestro o avería":"What to do after an accident or breakdown",
+"Señaliza la vía de forma segura: warnings, chaleco y triángulos.":"Make the road safe: hazard lights, vest and triangles.","Habla con tu DSP para comunicárselo.":"Call your DSP to let them know.",
+"Si es avería: llama a la grúa.":"If it's a breakdown: call a tow truck.",
+"Si es siniestro: haz un parte amistoso si hay conformidad; si no, llama a la policía.":"If it's an accident: fill in a joint accident report if you both agree; if not, call the police.",
+"Cómo rellenar el parte amistoso":"How to fill in the joint accident report","Usa un solo parte para los dos conductores y rellenadlo juntos.":"Use one form for both drivers and fill it in together.",
+"Apunta fecha, hora, lugar y si hay heridos o testigos.":"Write the date, time, place, and whether there are injuries or witnesses.",
+"Cada uno rellena su vehículo (A o B): conductor, matrícula y seguro.":"Each driver fills in their vehicle (A or B): driver, plate and insurance.",
+"Marca las casillas de circunstancias y escribe cuántas has marcado.":"Tick the circumstance boxes and write how many you ticked.",
+"Dibuja el croquis del accidente y señala el punto de choque.":"Draw a sketch of the accident and mark the point of impact.",
+"Firmad los dos solo si estáis de acuerdo; si no, no firmes.":"Both sign only if you agree; if not, don't sign.",
+"Cada uno se queda una copia. Haz fotos y envíalas al DSP.":"Each keeps a copy. Take photos and send them to your DSP.",
+"Cómo proceder ante una baja laboral o común":"What to do if you're on sick leave (work-related or common)",
+"Si es por mutua: llama al DSP y ve a la mutua con el volante.":"If it goes through the mutua (work insurer): call your DSP and go to the mutua with the referral form (volante).",
+"Si estás por ETT: comunícalo y ve a la ETT que te corresponda.":"If you're employed through a temp agency (ETT): let them know and go to your ETT.",
+"Fichajes":"Clocking in and out","Ficha siempre al empezar la jornada.":"Always clock in at the start of your shift.",
+"Ficha siempre al finalizar la jornada.":"Always clock out at the end of your shift.","Si se te olvida, avisa a tu DSP ese mismo día.":"If you forget, tell your DSP the same day.",
+"¿Qué necesitas?":"What do you need?","Elige un apartado.":"Choose a section.",
+"Problemas durante el día":"Problems during the day","Paquete · Furgoneta · Dirección":"Parcel · Van · Address",
+"Procesos a seguir durante el día":"Daily procedures","Del inicio al fin de la jornada":"From start to end of the shift",
+"Uso de Mentor":"Using Mentor","Normas y objetivo FICO 810":"Rules and FICO 810 goal",
+"Toca el problema para ver qué hacer.":"Tap a problem to see what to do.",
+"Paquete":"Parcel","Furgoneta":"Van","Dirección":"Address",
+"Buscar problema…":"Search problem…","Sin resultados.":"No results.",
+"Tu seguridad primero. Si hay peligro o heridos, llama al 112.":"Your safety comes first. If there is danger or anyone is injured, call 112.",
+"Entendido":"Got it","Marca cada paso al hacerlo.":"Tick each step as you do it.",
+"Empezar día nuevo (borrar marcas)":"Start a new day (clear ticks)",
+"Pasos de ejemplo: ajústalos a los procesos de tu empresa.":"Example steps: adjust them to your company's procedures.",
+"Uso correcto de Mentor":"Correct use of Mentor","Objetivo":"Goal","Conseguir un FICO de 810":"Reach a FICO score of 810","Volver":"Back",
+"Problemas con un paquete":"Problems with a parcel",
+"No lee el código QR":"The QR code won't scan",
+"Limpia la etiqueta y la cámara; prueba con más luz.":"Clean the label and the camera; try with more light.",
+"Introduce el código a mano en la app.":"Enter the code manually in the app.",
+"Si sigue sin leer, haz foto de la etiqueta.":"If it still won't scan, take a photo of the label.",
+"Avisa al DSP con la foto antes de seguir.":"Send the photo to your DSP before continuing.",
+"La dirección es distinta a la que sale en la aplicación":"The address is different from the one in the app",
+"No entregues todavía.":"Don't deliver yet.","Haz foto de la etiqueta del paquete.":"Take a photo of the parcel label.",
+"Compara con la dirección de la app y llama al cliente si tienes su número.":"Compare it with the address in the app and call the customer if you have their number.",
+"Avisa al DSP y espera su indicación.":"Tell your DSP and wait for instructions.",
+"No puedo marcar la entrega":"I can't mark the delivery",
+"Comprueba cobertura y que la app esté actualizada.":"Check your signal and that the app is up to date.",
+"Cierra y vuelve a abrir la app.":"Close and reopen the app.",
+"Haz foto del paquete entregado y anota la hora.":"Take a photo of the delivered parcel and note the time.",
+"Avisa al DSP para que la marquen ellos.":"Tell your DSP so they can mark it.",
+"No puedo marcar el reintento":"I can't mark the reattempt",
+"Comprueba cobertura y reinicia la app.":"Check your signal and restart the app.",
+"Haz foto de la puerta / dirección como prueba de que pasaste.":"Take a photo of the door / address as proof you were there.",
+"Anota la hora del intento.":"Note the time of the attempt.",
+"Avisa al DSP para registrar el reintento.":"Tell your DSP to record the reattempt.",
+"El cliente dice que no ha pedido nada":"The customer says they didn't order anything",
+"No dejes el paquete.":"Don't leave the parcel.",
+"Confirma nombre y dirección de la etiqueta con el cliente.":"Check the name and address on the label with the customer.",
+"Marca la incidencia en la app (rechazado) si es posible.":"Log the issue in the app (refused) if possible.",
+"Avisa al DSP y devuelve el paquete a la furgoneta.":"Tell your DSP and put the parcel back in the van.",
+"Solicitan cambio de dirección":"They ask for a change of address",
+"No cambies la dirección por tu cuenta.":"Don't change the address yourself.",
+"Pide al cliente que lo solicite por el canal oficial.":"Ask the customer to request it through the official channel.",
+"Avisa al DSP y espera confirmación antes de llevarlo.":"Tell your DSP and wait for confirmation before taking it.",
+"Solicitan cancelar el paquete":"They ask to cancel the parcel",
+"No canceles ni te quedes el paquete sin orden.":"Don't cancel or keep the parcel without instructions.",
+"Indica al cliente que lo pida por el canal oficial.":"Tell the customer to request it through the official channel.",
+"Avisa al DSP y sigue sus instrucciones.":"Tell your DSP and follow their instructions.",
+"Problemas con la furgoneta":"Problems with the van",
+"Me he quedado atascado":"I'm stuck",
+"Para el motor si hay riesgo; no fuerces el embrague.":"Turn off the engine if there is a risk; don't force the clutch.",
+"Ponte el chaleco y señaliza si estás en la vía.":"Put on your hi-vis vest and set up warnings if you're on the road.",
+"Avisa al DSP con tu ubicación.":"Send your DSP your location.",
+"Si no puedes salir, pide grúa.":"If you can't get out, ask for a tow truck.",
+"He pinchado una rueda":"I have a flat tyre",
+"Para en un sitio seguro y pon los warnings.":"Stop somewhere safe and turn on the hazard lights.",
+"Chaleco puesto y triángulos colocados.":"Hi-vis vest on and warning triangles out.",
+"Avisa al DSP con ubicación y foto.":"Send your DSP your location and a photo.",
+"Cambia la rueda solo si es seguro y tienes herramientas.":"Change the tyre only if it's safe and you have the tools.",
+"No tengo herramientas para cambiar la rueda":"I don't have tools to change the tyre",
+"Quédate en sitio seguro y señalizado.":"Stay somewhere safe and signposted.",
+"Pide asistencia en carretera / grúa.":"Ask for roadside assistance / a tow truck.",
+"La furgoneta da fallo de motor":"The van shows an engine fault",
+"Si el testigo es rojo, para en cuanto sea seguro.":"If the warning light is red, stop as soon as it's safe.",
+"Apaga el motor y haz foto del cuadro.":"Turn off the engine and take a photo of the dashboard.",
+"Avisa al DSP antes de seguir circulando.":"Tell your DSP before driving on.",
+"Ha subido la temperatura del motor":"The engine temperature has gone up",
+"Para en sitio seguro y apaga el motor.":"Stop somewhere safe and turn off the engine.",
+"No abras el tapón del radiador en caliente.":"Don't open the radiator cap while it's hot.",
+"Avisa al DSP con foto del cuadro.":"Send your DSP a photo of the dashboard.",
+"Espera instrucciones o asistencia.":"Wait for instructions or assistance.",
+"Necesito una grúa":"I need a tow truck",
+"Ponte a salvo, chaleco y triángulos.":"Get to safety, vest on, triangles out.",
+"Avisa al DSP con tu ubicación exacta.":"Send your DSP your exact location.",
+"Llama a la asistencia de la furgoneta (seguro).":"Call the van's roadside assistance (insurance).",
+"Asegura los paquetes mientras esperas.":"Keep the parcels secure while you wait.",
+"He tenido un accidente":"I've had an accident",
+"Si hay heridos, llama al 112.":"If anyone is injured, call 112.",
+"Warnings, chaleco y triángulos.":"Hazard lights, vest and triangles.",
+"Haz fotos de daños, matrículas y lugar.":"Take photos of the damage, number plates and the location.",
+"Rellena el parte amistoso si procede.":"Fill in the accident report form if needed.",
+"Avisa al DSP cuanto antes.":"Tell your DSP as soon as possible.",
+"Problemas con una dirección":"Problems with an address",
+"La dirección está mal geolocalizada":"The address is in the wrong place on the map",
+"Busca la dirección escrita en la etiqueta, no solo el punto del mapa.":"Look for the address written on the label, not just the pin on the map.",
+"Llama al cliente si tienes su número.":"Call the customer if you have their number.",
+"Avisa al DSP para corregir la ubicación.":"Tell your DSP so they can fix the location.",
+"En la dirección no vive el cliente":"The customer doesn't live at the address",
+"No dejes el paquete a otra persona sin autorización.":"Don't leave the parcel with someone else without permission.",
+"Haz foto del buzón / portal.":"Take a photo of the mailbox / entrance.",
+"Marca la incidencia y avisa al DSP.":"Log the issue and tell your DSP.",
+"No puedo acceder porque el camino es inseguro":"I can't get there because the road is unsafe",
+"No entres. Tu seguridad va primero.":"Don't go in. Your safety comes first.",
+"Haz foto del acceso si puedes.":"Take a photo of the access if you can.",
+"Llama al cliente para quedar en un punto seguro.":"Call the customer to meet at a safe spot.",
+"Avisa al DSP y marca la incidencia.":"Tell your DSP and log the issue.",
+"Faltan datos en el paquete":"Details are missing on the parcel",
+"Haz foto de la etiqueta.":"Take a photo of the label.",
+"Revisa la app por si hay más información.":"Check the app in case there is more information.",
+"Avisa al DSP antes de intentar la entrega.":"Tell your DSP before attempting delivery.",
+"El cliente no corresponde con el titular del paquete":"The customer isn't the person named on the parcel",
+"Comprueba el nombre de la etiqueta.":"Check the name on the label.",
+"Entrega solo si está autorizado (vecino, familiar) según las normas.":"Deliver only if they are authorised (neighbour, family member) under the rules.",
+"Si dudas, no entregues y avisa al DSP.":"If in doubt, don't deliver and tell your DSP.",
+"Inicio de jornada":"Start of shift","Antes de salir":"Before leaving",
+"Revisa la furgoneta: ruedas, luces, niveles y daños.":"Check the van: tyres, lights, fluid levels and damage.",
+"Comprueba que tienes chaleco, triángulos y herramientas.":"Make sure you have your vest, triangles and tools.",
+"Abre Mentor antes de arrancar.":"Open Mentor before starting the engine.",
+"Carga":"Loading","En el almacén":"At the warehouse",
+"Escanea todos los paquetes de tu ruta.":"Scan all the parcels on your route.",
+"Ordena la carga según el orden de entrega.":"Load the van in delivery order.",
+"Avisa si falta o sobra algún paquete.":"Report any missing or extra parcels.",
+"En ruta":"On the road","Durante el reparto":"During deliveries",
+"Sigue el orden de la app.":"Follow the order in the app.",
+"Marca cada entrega o intento en el momento.":"Mark each delivery or attempt straight away.",
+"Si surge un problema, usa “Problemas durante el día”.":"If a problem comes up, use “Problems during the day”.",
+"Fin de jornada":"End of shift","Al volver":"When you get back",
+"Devuelve los paquetes no entregados.":"Return any undelivered parcels.",
+"Comprueba en Mentor que el viaje cuenta.":"Check in Mentor that the trip counted.",
+"Deja la furgoneta limpia y avisa de cualquier daño.":"Leave the van clean and report any damage.",
+"Respetar los límites de velocidad":"Respect the speed limits","Evitar distracciones":"Avoid distractions",
+"Evitamos frenazos bruscos y acelerones bruscos":"Avoid harsh braking and harsh acceleration",
+"En las curvas vamos despacio":"Take bends slowly",
+"Iniciar siempre Mentor antes de comenzar la ruta":"Always start Mentor before beginning your route",
+"Verificar que el viaje cuenta cuando lo apagamos":"Check that the trip counted when you switch it off"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById('app'),back=document.getElementById('back'),sheet=document.getElementById('sheet'),panel=document.getElementById('panel');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=['ar','en'].includes(store.get('da-lang'))?store.get('da-lang'):'es',tab='paquete',q='',view='inicio';
+const S=x=>lang==='ar'?x[1]:lang==='en'?(EN[x[0]]||x[0]):x[0];const L=x=>esc(S(x));
+
+function home(){
+app.innerHTML=`<h2>${L(T.need)}</h2><p class="sub">${L(T.pick)}</p><div class="home">
+<button class="big b1" data-go="problemas"><svg viewBox="0 0 64 64"><path d="M32 6 60 56H4z" fill="#fff"/><path d="M32 24v16" stroke="#d6262c" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="48" r="3.5" fill="#d6262c"/></svg><span><b>${L(T.prob)}</b><small>${L(T.probS)}</small></span></button>
+<button class="big b2" data-go="procesos"><svg viewBox="0 0 64 64"><rect x="10" y="8" width="44" height="50" rx="6" fill="#fff"/><path d="M20 24l4 4 8-8M20 40l4 4 8-8" stroke="#1e6bff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 25h8M38 41h8" stroke="#0b1f4d" stroke-width="4" stroke-linecap="round"/></svg><span><b>${L(T.proc)}</b><small>${L(T.procS)}</small></span></button>
+<button class="big b3" data-go="mentor"><svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="#1e6bff"/><path d="M16 46 26 18l6 16 6-16 10 28" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>${L(T.ment)}</b><small>${L(T.mentS)}</small></span></button>
+<button class="big b4" data-go="dudas"><svg viewBox="0 0 64 64"><path d="M8 12h48v32H28l-12 10V44H8z" fill="#fff"/><text x="32" y="38" text-anchor="middle" font-size="26" font-weight="800" fill="#0f7a3a" font-family="Barlow,sans-serif">?</text></svg><span><b>${L(T.dud)}</b><small>${L(T.dudS)}</small></span></button></div>`;
+}
+
+function problemas(){
+const d=P[tab],f=d.items.map((x,i)=>[x,i]).filter(([x])=>S(x[0]).toLowerCase().includes(q.toLowerCase()));
+app.innerHTML=`<h2>${L(T.prob)}</h2><p class="sub">${L(T.tap)}</p>
+<div class="tabs" role="tablist">${Object.keys(P).map(k=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${k===tab}">${L(T.tabs[k])}</button>`).join('')}</div>
+<input class="search" id="q" type="search" placeholder="${L(T.search)}" value="${esc(q)}">
+<div class="list">${f.map(([x,i])=>`<button class="item ${x[2]?'urg':''}" data-i="${i}"><i>!</i><span>${L(x[0])}</span></button>`).join('')||`<p class="sub">${L(T.none)}</p>`}</div>
+<div class="nf"><div><b>${L(T.nf)}</b><span>${L(T.nfS)}</span></div><button class="nfb" data-req>${L(T.req)}</button></div>`;
+const s=document.getElementById('q');s.oninput=()=>{q=s.value;const p=s.selectionStart;problemas();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
+}
+
+function showSheet(cat,title,groups,warn){
+panel.innerHTML=`<div class="cat">${L(cat)}</div><h3>${L(title)}</h3>${groups.map(([h,st])=>`${h?`<h4 class="gh">${L(h)}</h4>`:''}<ol class="steps">${st.map(x=>`<li>${L(x)}</li>`).join('')}</ol>`).join('')}
+${warn?`<div class="warn">${L(T.warn)}</div>`:''}<button class="close" id="cl">${L(T.ok)}</button>`;
+sheet.classList.add('on');panel.scrollTop=0;document.getElementById('cl').focus();
+}
+function open(i){const d=P[tab],x=d.items[i];showSheet(d.t,x[0],[[null,x[1]]],x[2])}
+const MAIL='vargasstiven373@gmail.com';
+function reqForm(){
+const cats=[T.tabs.paquete,T.tabs.furgoneta,T.tabs.direccion,T.other],keys=['paquete','furgoneta','direccion'];
+let c=Math.max(0,keys.indexOf(tab));
+panel.innerHTML=`<div class="cat">${L(T.prob)}</div><h3>${L(T.reqT)}</h3><div class="rf" id="rf">
+<span class="lbl">${L(T.ptype)}</span><div class="chips">${cats.map((x,i)=>`<button class="chip" data-rc="${i}" aria-pressed="${i===c}">${L(x)}</button>`).join('')}</div>
+<label class="lbl" for="rd">${L(T.desc)}</label><textarea id="rd" rows="4" placeholder="${L(T.descPh)}">${esc(q)}</textarea><span class="err" id="re" role="alert"></span>
+<label class="lbl" for="rn">${L(T.nm)}</label><input class="search" id="rn" style="margin:0" autocomplete="name">
+<button class="wa" id="rs">${L(T.send)}</button>
+<div id="fb" class="fb" hidden><p class="note" style="margin:0">${L(T.fail)} <b dir="ltr" style="user-select:all">${MAIL}</b></p>
+<a class="wa" id="rm" style="background:var(--navy)">${L(T.openMail)}</a><button class="close" id="rcp" style="margin-top:0">${L(T.copy)}</button></div>
+<button class="close" id="cl" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L(T.cancel)}</button></div>`;
+sheet.classList.add('on');panel.scrollTop=0;
+const $=id=>document.getElementById(id),rd=$('rd'),rn=$('rn'),rs=$('rs'),re=$('re');
+const typ=()=>c<3?cats[c][0]:'Otro';
+const subj=()=>'Driver Assistant: nuevo problema ('+typ()+')';
+const body=()=>`Nuevo problema para añadir a Driver Assistant\n\nTipo: ${typ()}\nProblema: ${rd.value.trim()}\nConductor: ${rn.value.trim()||'-'}\nIdioma de la app: ${lang.toUpperCase()}`;
+rd.oninput=()=>{re.textContent=''};
+panel.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{c=+b.dataset.rc;panel.querySelectorAll('[data-rc]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const fallback=()=>{rs.disabled=false;rs.textContent=S(T.send);$('rm').href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(body());$('fb').hidden=false;
+const cp=$('rcp');cp.onclick=()=>{const t='Para: '+MAIL+'\n\n'+body();try{navigator.clipboard.writeText(t).then(()=>{cp.textContent=S(T.copied)},()=>rd.select())}catch(e){rd.select()}}};
+rs.onclick=async()=>{
+if(!rd.value.trim()){re.textContent=S(T.needDesc);rd.focus();return}
+rs.disabled=true;rs.textContent=S(T.sending);
+try{
+const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
+const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({_subject:subj(),_template:'table',Tipo:typ(),Problema:rd.value.trim(),Conductor:rn.value.trim()||'-',Idioma:lang.toUpperCase()})});
+clearTimeout(tm);const j=await r.json().catch(()=>({}));
+if(!r.ok||String(j.success)!=='true')throw new Error('send');
+$('rf').innerHTML=`<div class="done">✓</div><p class="sent">${L(T.sent)}</p><button class="close" id="cl">${L(T.ok)}</button>`;
+}catch(e){fallback()}
+};
+rd.focus();
+}
+function closeS(){sheet.classList.remove('on')}
+
+function procesos(){
+app.innerHTML=`<h2>${L(T.proc)}</h2><p class="sub">${L(T.procTap)}</p><div class="list">
+${PROC.map((p,i)=>`<button class="item ${p.go?'go':''}" ${p.go?`data-go="${p.go}"`:`data-p="${i}"`}><i class="n">${i+1}</i><span>${L(p.t)}</span></button>`).join('')}</div>`;
+}
+
+function dudas(){
+const d=store.get('da-dud')||{c:0,t:''};
+app.innerHTML=`<h2>${L(T.dud)}</h2><p class="sub">${L(T.dudSub)}</p>
+<div class="form"><span class="lbl">${L(T.topic)}</span><div class="chips">${CATS.map((c,i)=>`<button class="chip" data-c="${i}" aria-pressed="${i===d.c}">${L(c)}</button>`).join('')}</div>
+<label class="lbl" for="dq">${L(T.yourQ)}</label><textarea id="dq" rows="5" placeholder="${L(T.ph)}">${esc(d.t)}</textarea>
+<a class="wa" id="wa" target="_blank" rel="noopener">${L(T.wa)}</a><button class="close" id="cp">${L(T.copy)}</button><p class="note">${L(T.waHint)}</p></div>`;
+const ta=document.getElementById('dq'),wa=document.getElementById('wa');
+const msg=()=>`${S(T.hi)} ${S(CATS[d.c]).toLowerCase()}: ${d.t}`;
+const upd=()=>{wa.href='https://wa.me/?text='+encodeURIComponent(msg());store.set('da-dud',d)};
+ta.oninput=()=>{d.t=ta.value;upd()};
+app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{d.c=+b.dataset.c;app.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
+const cp=document.getElementById('cp');cp.onclick=()=>{try{navigator.clipboard.writeText(msg()).then(()=>{cp.textContent=S(T.copied)},()=>{ta.select()})}catch(e){ta.select()}};
+upd();
+}
+
+function mentor(){
+app.innerHTML=`<h2>${L(T.mTitle)}</h2><div class="rules" style="margin-top:14px">
+${RULES.map(r=>`<div class="rule">${ic[r[0]]}<div><b>${L(r[1])}</b></div><span class="ok">✓</span></div>`).join('')}</div>
+<div class="goal"><div class="n">810</div><div><p class="t">${L(T.goal)}</p><p>${L(T.goalT)}</p></div></div>`;
+}
+
+const V={inicio:home,problemas,procesos,mentor,dudas};
+function applyLang(){
+const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+back.setAttribute('aria-label',S(T.back));
+}
+function route(){const h=location.hash.slice(1);view=V[h]?h:'inicio';back.classList.toggle('on',view!=='inicio');closeS();V[view]();window.scrollTo(0,0)}
+function go(v){if(location.hash==='#'+v)route();else location.hash=v}
+
+app.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
+const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;q='';store.set('da-tab',tab);return problemas()}
+const it=e.target.closest('[data-i]');if(it)return open(+it.dataset.i);
+if(e.target.closest('[data-req]'))return reqForm();
+const pp=e.target.closest('[data-p]');if(pp){const x=PROC[+pp.dataset.p];showSheet(T.proc,x.t,x.g,x.w)}});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set('da-lang',lang);q='';applyLang();closeS();V[view]()});
+back.onclick=()=>go('inicio');
+sheet.onclick=e=>{if(e.target===sheet||e.target.id==='cl')closeS()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+tab=store.get('da-tab')||'paquete';if(!P[tab])tab='paquete';
+applyLang();
+addEventListener('hashchange',route);route();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

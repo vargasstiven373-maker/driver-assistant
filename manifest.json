@@ -1,0 +1,32 @@
+{
+ "name": "Driver Assistant",
+ "short_name": "Driver Assistant",
+ "description": "Ayuda para conductores de reparto: problemas en ruta, procesos de la jornada y uso de Mentor.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#eef3fb",
+ "theme_color": "#0b1f4d",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
