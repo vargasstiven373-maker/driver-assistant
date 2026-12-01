@@ -67,6 +67,9 @@ textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:12px;borde
 textarea:focus-visible,.wa:focus-visible{outline:3px solid #6ea0ff;outline-offset:2px}
 .wa{display:grid;place-items:center;min-height:50px;border-radius:14px;background:#16a34a;color:#fff;font:700 18px "Barlow Condensed",sans-serif;text-decoration:none}
 .form .close{margin-top:0;background:var(--navy)}
+.lock{max-width:420px;margin:4vh auto 0;text-align:center}.lk{width:88px;height:88px;display:block;margin:0 auto 14px}.lock .form{text-align:start}
+.dspn{display:inline-block;margin-inline-start:6px;padding:2px 10px;border-radius:20px;background:#1e6bff1f;color:var(--blue);font-weight:700;font-size:14px}
+.out{display:block;margin:22px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
 .nf{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px;border-radius:16px;border:1.5px dashed var(--blue);background:var(--card)}
 .nf b{display:block;font-size:17px}.nf span{color:var(--mute);font-size:15px}
 .nfb{min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:700 17px "Barlow Condensed",sans-serif;cursor:pointer}
@@ -111,6 +114,9 @@ ol.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-r
 <script>
 {
 const T={
+lockT:["Acceso para empresas","وصول للشركات"],lockS:["Introduce el código que te ha dado tu empresa.","أدخل الرمز الذي أعطته لك شركتك."],
+codePh:["Código de acceso","رمز الوصول"],enter:["Entrar","دخول"],badCode:["Código no válido. Pídeselo a tu DSP.","رمز غير صالح. اطلبه من مسؤول DSP."],
+noCode:["¿No tienes código? Pídeselo a tu DSP.","ليس لديك رمز؟ اطلبه من مسؤول DSP."],logout:["Cambiar código de empresa","تغيير رمز الشركة"],
 nf:["¿No encuentras tu problema?","لم تجد مشكلتك؟"],nfS:["Pide que lo añadamos a la app.","اطلب منا إضافتها إلى التطبيق."],
 req:["Solicitar que lo añadan","طلب إضافتها"],reqT:["Solicitar un problema nuevo","طلب إضافة مشكلة جديدة"],
 ptype:["Tipo de problema","نوع المشكلة"],other:["Otro","أخرى"],desc:["Describe el problema","صف المشكلة"],
@@ -311,6 +317,9 @@ const RULES=[
 ["clip",["Verificar que el viaje cuenta cuando lo apagamos","تأكد من أن الرحلة تُحتسب عند إيقاف التطبيق"]]];
 
 const EN={
+"Acceso para empresas":"Company access","Introduce el código que te ha dado tu empresa.":"Enter the code your company gave you.",
+"Código de acceso":"Access code","Entrar":"Enter","Código no válido. Pídeselo a tu DSP.":"Invalid code. Ask your DSP.",
+"¿No tienes código? Pídeselo a tu DSP.":"No code? Ask your DSP.","Cambiar código de empresa":"Change company code",
 "La dirección no está completa":"The address is incomplete","Llama al cliente desde la aplicación.":"Call the customer through the app.",
 "Si no hay solución, márcalo como «No puedo encontrar la dirección».":"If there's no solution, mark it as “Can't find the address”.",
 "Enviar":"Send","Enviando…":"Sending…","¡Enviado! Gracias, lo revisaremos.":"Sent! Thanks, we'll review it.",
@@ -493,11 +502,13 @@ let lang=['ar','en'].includes(store.get('da-lang'))?store.get('da-lang'):'es',ta
 const S=x=>lang==='ar'?x[1]:lang==='en'?(EN[x[0]]||x[0]):x[0];const L=x=>esc(S(x));
 
 function home(){
-app.innerHTML=`<h2>${L(T.need)}</h2><p class="sub">${L(T.pick)}</p><div class="home">
+app.innerHTML=`<h2>${L(T.need)}</h2><p class="sub">${L(T.pick)} <span class="dspn">${esc(dsp)}</span></p><div class="home">
 <button class="big b1" data-go="problemas"><svg viewBox="0 0 64 64"><path d="M32 6 60 56H4z" fill="#fff"/><path d="M32 24v16" stroke="#d6262c" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="48" r="3.5" fill="#d6262c"/></svg><span><b>${L(T.prob)}</b><small>${L(T.probS)}</small></span></button>
 <button class="big b2" data-go="procesos"><svg viewBox="0 0 64 64"><rect x="10" y="8" width="44" height="50" rx="6" fill="#fff"/><path d="M20 24l4 4 8-8M20 40l4 4 8-8" stroke="#1e6bff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 25h8M38 41h8" stroke="#0b1f4d" stroke-width="4" stroke-linecap="round"/></svg><span><b>${L(T.proc)}</b><small>${L(T.procS)}</small></span></button>
 <button class="big b3" data-go="mentor"><svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="#1e6bff"/><path d="M16 46 26 18l6 16 6-16 10 28" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>${L(T.ment)}</b><small>${L(T.mentS)}</small></span></button>
-<button class="big b4" data-go="dudas"><svg viewBox="0 0 64 64"><path d="M8 12h48v32H28l-12 10V44H8z" fill="#fff"/><text x="32" y="38" text-anchor="middle" font-size="26" font-weight="800" fill="#0f7a3a" font-family="Barlow,sans-serif">?</text></svg><span><b>${L(T.dud)}</b><small>${L(T.dudS)}</small></span></button></div>`;
+<button class="big b4" data-go="dudas"><svg viewBox="0 0 64 64"><path d="M8 12h48v32H28l-12 10V44H8z" fill="#fff"/><text x="32" y="38" text-anchor="middle" font-size="26" font-weight="800" fill="#0f7a3a" font-family="Barlow,sans-serif">?</text></svg><span><b>${L(T.dud)}</b><small>${L(T.dudS)}</small></span></button></div>
+<button class="out" id="out">${L(T.logout)}</button>`;
+document.getElementById('out').onclick=()=>{store.set('da-code',null);dsp=null;lock()};
 }
 
 function problemas(){
@@ -579,13 +590,29 @@ ${RULES.map(r=>`<div class="rule">${ic[r[0]]}<div><b>${L(r[1])}</b></div><span c
 <div class="goal"><div class="n">810</div><div><p class="t">${L(T.goal)}</p><p>${L(T.goalT)}</p></div></div>`;
 }
 
+const DSPS={"14ras428ida":"Amazon Barakaldo"};
+const hsh=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+const norm=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const dspOf=c=>DSPS[hsh('da:'+norm(c))]||null;
+let dsp=dspOf(store.get('da-code'));
+function lock(){
+back.classList.remove('on');
+app.innerHTML=`<div class="lock"><svg class="lk" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b1f4d"/><text x="50" y="64" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" font-family="Arial Black,Arial,sans-serif" letter-spacing="-2">D<tspan fill="#5b95ff">A</tspan></text><path d="M24 76h52" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/></svg>
+<h2>${L(T.lockT)}</h2><p class="sub">${L(T.lockS)}</p>
+<form id="lf" class="form"><input class="search" id="lc" style="margin:0;text-align:center;font-size:20px;letter-spacing:2px;text-transform:uppercase" placeholder="${L(T.codePh)}" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr">
+<span class="err" id="le" role="alert"></span><button class="wa" type="submit">${L(T.enter)}</button></form><p class="note" style="text-align:center">${L(T.noCode)}</p></div>`;
+const f=document.getElementById('lf'),i=document.getElementById('lc'),er=document.getElementById('le');
+i.oninput=()=>{er.textContent=''};
+f.onsubmit=e=>{e.preventDefault();const d=dspOf(i.value);if(!d){er.textContent=S(T.badCode);i.focus();return}store.set('da-code',norm(i.value));dsp=d;route()};
+i.focus();
+}
 const V={inicio:home,problemas,procesos,mentor,dudas};
 function applyLang(){
 const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
 back.setAttribute('aria-label',S(T.back));
 }
-function route(){const h=location.hash.slice(1);view=V[h]?h:'inicio';back.classList.toggle('on',view!=='inicio');closeS();V[view]();window.scrollTo(0,0)}
+function route(){if(!dsp){closeS();return lock()}const h=location.hash.slice(1);view=V[h]?h:'inicio';back.classList.toggle('on',view!=='inicio');closeS();V[view]();window.scrollTo(0,0)}
 function go(v){if(location.hash==='#'+v)route();else location.hash=v}
 
 app.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
@@ -593,7 +620,7 @@ const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;q='';store.set('d
 const it=e.target.closest('[data-i]');if(it)return open(+it.dataset.i);
 if(e.target.closest('[data-req]'))return reqForm();
 const pp=e.target.closest('[data-p]');if(pp){const x=PROC[+pp.dataset.p];showSheet(T.proc,x.t,x.g,x.w)}});
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set('da-lang',lang);q='';applyLang();closeS();V[view]()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set('da-lang',lang);q='';applyLang();closeS();dsp?V[view]():lock()});
 back.onclick=()=>go('inicio');
 sheet.onclick=e=>{if(e.target===sheet||e.target.id==='cl')closeS()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
