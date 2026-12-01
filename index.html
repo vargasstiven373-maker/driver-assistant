@@ -109,6 +109,7 @@ ol.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-r
 <body>
 <header><button class="back" id="back">←</button><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#163a8a"/><text x="50" y="64" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" font-family="Arial Black,Arial,sans-serif" letter-spacing="-2">D<tspan fill="#8fb6ff">A</tspan></text><path d="M24 76h52" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/></svg><h1>Driver <span>Assistant</span></h1>
 <div class="lang" role="group" aria-label="Idioma / Language / اللغة"><button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="ar" class="a">عربي</button></div></header>
+<form name="solicitud" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="Tipo"><textarea name="Problema"></textarea><input name="Conductor"><input name="Idioma"><input name="Empresa"></form>
 <main id="app"></main>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
 <script>
@@ -552,11 +553,12 @@ rs.onclick=async()=>{
 if(!rd.value.trim()){re.textContent=S(T.needDesc);rd.focus();return}
 rs.disabled=true;rs.textContent=S(T.sending);
 try{
-const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
-const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
-body:JSON.stringify({_subject:subj(),_template:'table',Tipo:typ(),Problema:rd.value.trim(),Conductor:rn.value.trim()||'-',Idioma:lang.toUpperCase()})});
-clearTimeout(tm);const j=await r.json().catch(()=>({}));
-if(!r.ok||String(j.success)!=='true')throw new Error('send');
+const data={Tipo:typ(),Problema:rd.value.trim(),Conductor:rn.value.trim()||'-',Idioma:lang.toUpperCase(),Empresa:dsp||'-'};
+const post=async(url,opt,ms)=>{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),ms);try{return await fetch(url,{...opt,signal:ctl.signal})}finally{clearTimeout(tm)}};
+let okSent=false;
+if(/netlify\.app$/.test(location.hostname)){try{const r=await post('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'solicitud',...data}).toString()},10000);okSent=r.ok}catch(e){}}
+if(!okSent){const r=await post('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:subj(),_template:'table',...data})},12000);const j=await r.json().catch(()=>({}));okSent=r.ok&&String(j.success)==='true'}
+if(!okSent)throw new Error('send');
 $('rf').innerHTML=`<div class="done">✓</div><p class="sent">${L(T.sent)}</p><button class="close" id="cl">${L(T.ok)}</button>`;
 }catch(e){fallback()}
 };
