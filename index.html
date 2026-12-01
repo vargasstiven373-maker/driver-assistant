@@ -73,7 +73,7 @@ textarea:focus-visible,.wa:focus-visible{outline:3px solid #6ea0ff;outline-offse
 .plans{display:grid;gap:10px;margin-bottom:6px}.plan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
 .plan b{font-size:18px}.plan span{color:var(--mute);font-size:14px;grid-column:1}.plan .pr{grid-column:1;font:800 28px/1.1 "Barlow Condensed",sans-serif;color:var(--navy)}
 html[data-theme=dark] .plan .pr{color:#fff}@media(prefers-color-scheme:dark){html:not([data-theme=light]) .plan .pr{color:#fff}}
-.plan .pr small{font-size:15px;font-weight:600;color:var(--mute)}.plan .nfb{grid-column:2;grid-row:1/4}
+.plan .pr{white-space:nowrap}.plan .pr small{font-size:15px;font-weight:600;color:var(--mute)}.plan .nfb{grid-column:2;grid-row:1/4}
 .out{display:block;margin:22px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
 .nf{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px;border-radius:16px;border:1.5px dashed var(--blue);background:var(--card)}
 .nf b{display:block;font-size:17px}.nf span{color:var(--mute);font-size:15px}
@@ -121,9 +121,11 @@ ol.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-r
 <script>
 {
 const T={
-lockT:["Acceso para empresas","وصول للشركات"],getCode:["¿Quieres el código para tu empresa?","هل تريد رمزًا لشركتك؟"],seePlans:["Ver planes","عرض الخطط"],
-plansT:["Planes para empresas","خطط للشركات"],plansS:["Todos incluyen: problemas en ruta, procesos, Mentor, dudas laborales, 3 idiomas y actualizaciones.","جميعها تشمل: مشاكل الطريق، الإجراءات، Mentor، أسئلة العمل، 3 لغات والتحديثات."],
-perMonth:["€/mes","€/شهريًا"],choose:["Elegir","اختيار"],formT:["Solicitar el plan","طلب الخطة"],company:["Empresa (DSP)","الشركة (DSP)"],
+lockT:["Acceso para empresas","وصول للشركات"],
+indT:["Conductor individual","سائق فردي"],indD:["Pago único. Descárgala en Google Play.","دفعة واحدة. حمّلها من Google Play."],soon:["Próximamente","قريبًا"],packT:["Pack empresa","باقة الشركات"],packD:["20 descargas para tus conductores (25 € cada una).","20 تنزيلًا لسائقيك (25 € لكل واحد)."],more:["¿Necesitas más descargas? Pide un pack a medida.","تحتاج تنزيلات أكثر؟ اطلب باقة مخصصة."],request:["Solicitar","طلب"],
+getCode:["¿Quieres el código para tu empresa?","هل تريد رمزًا لشركتك؟"],seePlans:["Ver precios","عرض الأسعار"],
+plansT:["Consigue Driver Assistant","احصل على Driver Assistant"],plansS:["Incluye: problemas en ruta, procesos, Mentor, dudas laborales, 3 idiomas y actualizaciones.","تشمل: مشاكل الطريق، الإجراءات، Mentor، أسئلة العمل، 3 لغات والتحديثات."],
+perMonth:["€/mes","€/شهريًا"],choose:["Elegir","اختيار"],formT:["Solicitar el pack","طلب الباقة"],company:["Empresa (DSP)","الشركة (DSP)"],
 yourName:["Tu nombre","اسمك"],phone:["Teléfono","الهاتف"],emailO:["Email (opcional)","البريد الإلكتروني (اختياري)"],drivers:["Nº de conductores (opcional)","عدد السائقين (اختياري)"],
 needFields:["Rellena empresa, nombre y teléfono.","املأ الشركة والاسم والهاتف."],thanks:["¡Gracias! Te contactaremos pronto para darte tu código.","شكرًا! سنتواصل معك قريبًا لنعطيك الرمز."],
 failReq:["No se ha podido enviar. Inténtalo de nuevo en un momento.","تعذّر الإرسال. حاول مرة أخرى بعد قليل."],expT:["Acceso desactivado","تم إيقاف الوصول"],expS:["El acceso de tu empresa a Driver Assistant está desactivado. Habla con tu DSP.","تم إيقاف وصول شركتك إلى Driver Assistant. تحدث مع مسؤول DSP."],lockS:["Introduce el código que te ha dado tu empresa.","أدخل الرمز الذي أعطته لك شركتك."],
@@ -329,9 +331,11 @@ const RULES=[
 ["clip",["Verificar que el viaje cuenta cuando lo apagamos","تأكد من أن الرحلة تُحتسب عند إيقاف التطبيق"]]];
 
 const EN={
-"Acceso para empresas":"Company access","¿Quieres el código para tu empresa?":"Want a code for your company?","Ver planes":"See plans","Planes para empresas":"Plans for companies",
-"Todos incluyen: problemas en ruta, procesos, Mentor, dudas laborales, 3 idiomas y actualizaciones.":"All include: on-route problems, procedures, Mentor, work questions, 3 languages and updates.",
-"€/mes":"€/month","Elegir":"Choose","Solicitar el plan":"Request the plan","Empresa (DSP)":"Company (DSP)","Tu nombre":"Your name","Teléfono":"Phone",
+"Acceso para empresas":"Company access",
+"Conductor individual":"Individual driver","Pago único. Descárgala en Google Play.":"One-time payment. Download it on Google Play.","Próximamente":"Coming soon","Pack empresa":"Company pack","20 descargas para tus conductores (25 € cada una).":"20 downloads for your drivers (€25 each).","¿Necesitas más descargas? Pide un pack a medida.":"Need more downloads? Ask for a custom pack.","Solicitar":"Request",
+"¿Quieres el código para tu empresa?":"Want a code for your company?","Ver precios":"See prices","Consigue Driver Assistant":"Get Driver Assistant",
+"Incluye: problemas en ruta, procesos, Mentor, dudas laborales, 3 idiomas y actualizaciones.":"Includes: on-route problems, procedures, Mentor, work questions, 3 languages and updates.",
+"€/mes":"€/month","Elegir":"Choose","Solicitar el pack":"Request the pack","Empresa (DSP)":"Company (DSP)","Tu nombre":"Your name","Teléfono":"Phone",
 "Email (opcional)":"Email (optional)","Nº de conductores (opcional)":"Number of drivers (optional)","Rellena empresa, nombre y teléfono.":"Fill in company, name and phone.",
 "¡Gracias! Te contactaremos pronto para darte tu código.":"Thanks! We'll contact you soon with your code.","No se ha podido enviar. Inténtalo de nuevo en un momento.":"Couldn't send. Please try again in a moment.",
 "Básico":"Basic","Empresa":"Business","Hasta 20 conductores":"Up to 20 drivers","Hasta 60 conductores":"Up to 60 drivers","Conductores ilimitados":"Unlimited drivers",
@@ -616,15 +620,16 @@ const dspInfo=c=>DSPS[hsh('da:'+norm(c))]||null;
 const activo=d=>!!(d&&d.on&&new Date().toISOString().slice(0,10)<=d.hasta);
 const dspOf=c=>{const d=dspInfo(c);return activo(d)?d.n:null};
 let dsp=dspOf(store.get('da-code'));
-const PLANS=[[["Básico","أساسي"],["Hasta 20 conductores","حتى 20 سائقًا"],39],[["Pro","احترافي"],["Hasta 60 conductores","حتى 60 سائقًا"],79],[["Empresa","مؤسسة"],["Conductores ilimitados","عدد غير محدود من السائقين"],129]];
 function plans(){
-panel.innerHTML=`<h3>${L(T.plansT)}</h3><p class="sub">${L(T.plansS)}</p><div class="plans">${PLANS.map((p,i)=>`<div class="plan"><b>${L(p[0])}</b><span>${L(p[1])}</span><div class="pr">${p[2]} <small>${L(T.perMonth)}</small></div><button class="nfb" data-pl="${i}">${L(T.choose)}</button></div>`).join('')}</div><button class="close" id="cl" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L(T.cancel)}</button>`;
+panel.innerHTML=`<h3>${L(T.plansT)}</h3><p class="sub">${L(T.plansS)}</p><div class="plans">
+<div class="plan"><b>${L(T.indT)}</b><span>${L(T.indD)}</span><div class="pr">40 €</div><button class="nfb" disabled style="opacity:.6;cursor:default">${L(T.soon)}</button></div>
+<div class="plan"><b>${L(T.packT)}</b><span>${L(T.packD)}</span><div class="pr">500 €</div><button class="nfb" id="pk">${L(T.request)}</button></div></div>
+<p class="note">${L(T.more)}</p><button class="close" id="cl" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L(T.cancel)}</button>`;
 sheet.classList.add('on');panel.scrollTop=0;
-panel.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>planForm(+b.dataset.pl));
+document.getElementById('pk').onclick=planForm;
 }
-function planForm(i){
-const p=PLANS[i];
-panel.innerHTML=`<div class="cat">${L(p[0])} · ${p[2]} ${L(T.perMonth)}</div><h3>${L(T.formT)}</h3><div class="rf" id="pf">
+function planForm(){
+panel.innerHTML=`<div class="cat">${L(T.packT)} · 500 €</div><h3>${L(T.formT)}</h3><div class="rf" id="pf">
 <label class="lbl" for="pc">${L(T.company)}</label><input class="search" id="pc" style="margin:0" autocomplete="organization">
 <label class="lbl" for="pn">${L(T.yourName)}</label><input class="search" id="pn" style="margin:0" autocomplete="name">
 <label class="lbl" for="pt">${L(T.phone)}</label><input class="search" id="pt" style="margin:0" type="tel" autocomplete="tel" dir="ltr">
@@ -635,13 +640,13 @@ panel.innerHTML=`<div class="cat">${L(p[0])} · ${p[2]} ${L(T.perMonth)}</div><h
 panel.scrollTop=0;
 const g=id=>document.getElementById(id),ps=g('ps'),pr=g('pr');
 ps.onclick=async()=>{
-const d={Plan:p[0][0]+' ('+p[2]+' €/mes)',Empresa:g('pc').value.trim(),Nombre:g('pn').value.trim(),Telefono:g('pt').value.trim(),Email:g('pe').value.trim()||'-',Conductores:g('pd').value.trim()||'-',Idioma:lang.toUpperCase()};
+const d={Plan:'Pack empresa (20 descargas, 500 €)',Empresa:g('pc').value.trim(),Nombre:g('pn').value.trim(),Telefono:g('pt').value.trim(),Email:g('pe').value.trim()||'-',Conductores:g('pd').value.trim()||'-',Idioma:lang.toUpperCase()};
 if(!d.Empresa||!d.Nombre||!d.Telefono){pr.textContent=S(T.needFields);return}
 pr.textContent='';ps.disabled=true;ps.textContent=S(T.sending);
 const tm=(u,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
 let ok=false;
 if(/netlify\.app$/.test(location.hostname)){try{ok=(await tm('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'contratar',...d}).toString()})).ok}catch(e){}}
-try{const r=await tm('https://ntfy.sh/da-q8tt9tc0terk73r98p',{method:'POST',headers:{Title:'Nuevo cliente: '+d.Empresa,Tags:'moneybag',Priority:'high'},body:'Plan '+d.Plan+'\nContacto en Netlify > Forms > contratar'});ok=ok||r.ok}catch(e){}
+try{const r=await tm('https://ntfy.sh/da-q8tt9tc0terk73r98p',{method:'POST',headers:{Title:'Nuevo cliente: '+d.Empresa,Tags:'moneybag',Priority:'high'},body:d.Plan+'\nContacto en Netlify > Forms > contratar'});ok=ok||r.ok}catch(e){}
 if(ok){g('pf').innerHTML=`<div class="done">✓</div><p class="sent">${L(T.thanks)}</p><button class="close" id="cl">${L(T.ok)}</button>`}
 else{ps.disabled=false;ps.textContent=S(T.send);pr.textContent=S(T.failReq)}
 };
