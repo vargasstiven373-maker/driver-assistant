@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Driver Assistant</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%230b1f4d%22/%3E%3Ctext%20x%3D%2250%22%20y%3D%2264%22%20text-anchor%3D%22middle%22%20font-size%3D%2244%22%20font-weight%3D%22800%22%20fill%3D%22%23fff%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20letter-spacing%3D%22-2%22%3ED%3Ctspan%20fill%3D%22%235b95ff%22%3EA%3C/tspan%3E%3C/text%3E%3Cpath%20d%3D%22M24%2076h52%22%20stroke%3D%22%2316a34a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Driver Assistant">
 <meta name="theme-color" content="#0b1f4d">
 <link rel="manifest" href="manifest.json">
@@ -121,6 +121,8 @@ ol.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-r
 <script>
 {
 const T={
+quick:["Respuestas rápidas","إجابات سريعة"],otherQ:["¿Tu duda no está? Escríbela:","سؤالك غير موجود؟ اكتبه:"],
+
 lockT:["Acceso para empresas","وصول للشركات"],
 indT:["Conductor individual","سائق فردي"],indD:["Pago único. Descárgala en Google Play.","دفعة واحدة. حمّلها من Google Play."],soon:["Próximamente","قريبًا"],packT:["Pack empresa","باقة الشركات"],packD:["20 descargas para tus conductores (25 € cada una).","20 تنزيلًا لسائقيك (25 € لكل واحد)."],more:["¿Necesitas más descargas? Pide un pack a medida.","تحتاج تنزيلات أكثر؟ اطلب باقة مخصصة."],request:["Solicitar","طلب"],
 getCode:["¿Quieres el código para tu empresa?","هل تريد رمزًا لشركتك؟"],seePlans:["Ver precios","عرض الأسعار"],
@@ -163,11 +165,8 @@ goal:["Objetivo","الهدف"],goalT:["Conseguir un FICO de 810","تحقيق د�
 
 const P={
 paquete:{t:["Problemas con un paquete","مشاكل في طرد"],items:[
-[["No lee el código QR","لا يقرأ رمز QR"],[
-["Limpia la etiqueta y la cámara; prueba con más luz.","نظّف الملصق والكاميرا، وجرّب بإضاءة أكثر."],
-["Introduce el código a mano en la app.","أدخل الرمز يدويًا في التطبيق."],
-["Si sigue sin leer, haz foto de la etiqueta.","إذا استمرت المشكلة، صوّر الملصق."],
-["Avisa al DSP con la foto antes de seguir.","أبلغ مسؤول DSP بالصورة قبل المتابعة."]]],
+[["Paquete con QR roto o que no se lee", "طرد برمز QR تالف أو لا يُقرأ"],[["Introduce el ID del paquete de forma manual en la aplicación.", "أدخل رقم تعريف الطرد (ID) يدويًا في التطبيق."],
+["Si aun así no funciona, avisa al DSP.", "إذا لم ينجح ذلك، أبلغ مسؤول DSP."]]],
 [["La dirección es distinta a la que sale en la aplicación","العنوان مختلف عن الذي يظهر في التطبيق"],[
 ["No entregues todavía.","لا تسلّم الطرد بعد."],
 ["Haz foto de la etiqueta del paquete.","صوّر ملصق الطرد."],
@@ -195,7 +194,23 @@ paquete:{t:["Problemas con un paquete","مشاكل في طرد"],items:[
 [["Solicitan cancelar el paquete","يطلبون إلغاء الطرد"],[
 ["No canceles ni te quedes el paquete sin orden.","لا تلغِ الطرد ولا تحتفظ به دون أمر."],
 ["Indica al cliente que lo pida por el canal oficial.","أخبر العميل أن يطلب ذلك عبر القناة الرسمية."],
-["Avisa al DSP y sigue sus instrucciones.","أبلغ مسؤول DSP واتبع تعليماته."]]]]},
+["Avisa al DSP y sigue sus instrucciones.","أبلغ مسؤول DSP واتبع تعليماته."]]],
+[["El cliente no está en casa / no disponible", "العميل ليس في المنزل / غير متاح"],[["Llama al cliente desde la aplicación para buscar una alternativa.", "اتصل بالعميل من خلال التطبيق للبحث عن بديل."],
+["Si no contesta, mándale un SMS.", "إذا لم يرد، أرسل له رسالة SMS."],
+["Si no hay contacto, márcalo como «Cliente no disponible».", "إذا لم يكن هناك تواصل، سجّله كـ «العميل غير متاح»."]]],
+[["El negocio está cerrado", "المتجر مغلق"],[["Márcalo como «Negocio cerrado» solo si está cerrado cuando debería estar abierto.", "سجّله كـ «متجر مغلق» فقط إذا كان مغلقًا في وقت يجب أن يكون فيه مفتوحًا."],
+["Al mediodía no marques nada: están en su descanso. Vuelve más tarde.", "في وقت الظهيرة لا تسجّل شيئًا: هم في وقت الاستراحة. ارجع لاحقًا."]]],
+[["No me deja marcar la entrega por mala geolocalización", "لا يسمح لي التطبيق بتسجيل التسليم بسبب موقع خاطئ"],[["Pon el modo avión e intenta mover el cursor a la ubicación correcta.", "فعّل وضع الطيران وحاول تحريك المؤشر إلى الموقع الصحيح."],
+["Si no funciona, llama al servicio de asistencia.", "إذا لم ينجح ذلك، اتصل بخدمة المساعدة."],
+["Última opción: mándalo al grupo para que lo marquen.", "الخيار الأخير: أرسله إلى المجموعة ليسجّلوه."]]],
+[["No encuentro un paquete (paquete perdido)", "لا أجد طردًا (طرد مفقود)"],[["Espera a terminar la ruta: puede aparecer.", "انتظر حتى تنهي الجولة: قد يظهر."],
+["Al finalizar, márcalo como «Falta paquete».", "عند الانتهاء، سجّله كـ «طرد ناقص»."]]],
+[["El paquete está dañado", "الطرد تالف"],[["Márcalo como «Paquete dañado» en la aplicación.", "سجّله كـ «طرد تالف» في التطبيق."]]],
+[["Paquete OTP (paquete caro)", "طرد OTP (طرد غالي الثمن)"],[["Solo se entrega si el cliente te da el código OTP.", "لا يُسلَّم إلا إذا أعطاك العميل رمز OTP."],
+["Sin código OTP, no lo entregues.", "بدون رمز OTP، لا تسلّمه."]]],
+[["Paquetes Atlas", "طرود Atlas"],[["Los paquetes Atlas los entrega manualmente el DSP.", "طرود Atlas يسلّمها مسؤول DSP يدويًا."],
+["Si son de hub: mételos en la saca que corresponda; se entregarán en el hub.", "إذا كانت للـ hub: ضعها في الكيس المخصص لها؛ ستُسلَّم في الـ hub."],
+["Si son para un particular: se recogen y se entregan.", "إذا كانت لشخص: تُجمع وتُسلَّم."]]]]},
 furgoneta:{t:["Problemas con la furgoneta","مشاكل في الشاحنة"],items:[
 [["Me he quedado atascado","علقتُ بالشاحنة"],[
 ["Para el motor si hay riesgo; no fuerces el embrague.","أوقف المحرك إذا كان هناك خطر، ولا تُجهد القابض."],
@@ -211,10 +226,8 @@ furgoneta:{t:["Problemas con la furgoneta","مشاكل في الشاحنة"],ite
 ["Quédate en sitio seguro y señalizado.","ابقَ في مكان آمن ومُعلَّم بالإشارات."],
 ["Avisa al DSP con tu ubicación.","أبلغ مسؤول DSP بموقعك."],
 ["Pide asistencia en carretera / grúa.","اطلب المساعدة على الطريق أو ونشًا."]]],
-[["La furgoneta da fallo de motor","الشاحنة تُظهر عطلًا في المحرك"],[
-["Si el testigo es rojo, para en cuanto sea seguro.","إذا كانت لمبة التحذير حمراء، توقف فور أن يكون ذلك آمنًا."],
-["Apaga el motor y haz foto del cuadro.","أطفئ المحرك وصوّر لوحة العدادات."],
-["Avisa al DSP antes de seguir circulando.","أبلغ مسؤول DSP قبل متابعة القيادة."]],1],
+[["La furgoneta da fallo de motor", "الشاحنة تُظهر عطلًا في المحرك"],[["Si es necesario, para en un lugar seguro.", "إذا لزم الأمر، توقف في مكان آمن."],
+["Llama siempre al DSP para ver cómo proceder.", "اتصل دائمًا بمسؤول DSP لمعرفة كيف تتصرف."]],1],
 [["Ha subido la temperatura del motor","ارتفعت حرارة المحرك"],[
 ["Para en sitio seguro y apaga el motor.","توقف في مكان آمن وأطفئ المحرك."],
 ["No abras el tapón del radiador en caliente.","لا تفتح غطاء المبرّد وهو ساخن."],
@@ -225,12 +238,13 @@ furgoneta:{t:["Problemas con la furgoneta","مشاكل في الشاحنة"],ite
 ["Avisa al DSP con tu ubicación exacta.","أبلغ مسؤول DSP بموقعك بالضبط."],
 ["Llama a la asistencia de la furgoneta (seguro).","اتصل بخدمة المساعدة الخاصة بالشاحنة (التأمين)."],
 ["Asegura los paquetes mientras esperas.","احمِ الطرود أثناء الانتظار."]],1],
-[["He tenido un accidente","تعرضتُ لحادث"],[
-["Si hay heridos, llama al 112.","إذا كان هناك مصابون، اتصل بـ 112."],
-["Warnings, chaleco y triángulos.","أضواء التحذير والسترة والمثلثات."],
-["Haz fotos de daños, matrículas y lugar.","صوّر الأضرار ولوحات السيارات والمكان."],
-["Rellena el parte amistoso si procede.","املأ تقرير الحادث الودي إذا لزم الأمر."],
-["Avisa al DSP cuanto antes.","أبلغ مسؤول DSP في أسرع وقت."]],1]]},
+[["He tenido un golpe con otro vehículo", "تعرضتُ لاصطدام مع مركبة أخرى"],[["Si hay heridos, llama al 112.", "إذا كان هناك مصابون، اتصل بـ 112."],
+["Delimita la zona y ponte los elementos de seguridad: baliza y chaleco.", "حدّد المنطقة وضع عناصر السلامة: إشارة التحذير الضوئية والسترة."],
+["Informa al DSP.", "أبلغ مسؤول DSP."],
+["Haz el parte amistoso.", "املأ تقرير الحادث الودي."],
+["Si la furgoneta puede seguir, continúa la marcha.", "إذا كانت الشاحنة تستطيع السير، تابع طريقك."],
+["Si la furgoneta no anda, llama a la grúa que corresponda.", "إذا لم تعمل الشاحنة، اتصل بالونش المناسب."]],1],
+[["Golpe con daños solo en mi furgoneta", "اصطدام بأضرار في شاحنتي فقط"],[["Avisa al DSP y espera sus instrucciones.", "أبلغ مسؤول DSP وانتظر تعليماته."]]]]},
 direccion:{t:["Problemas con una dirección","مشاكل في عنوان"],items:[
 [["La dirección no está completa","العنوان غير مكتمل"],[
 ["Llama al cliente desde la aplicación.","اتصل بالعميل من خلال التطبيق."],
@@ -244,11 +258,9 @@ direccion:{t:["Problemas con una dirección","مشاكل في عنوان"],items
 ["No dejes el paquete a otra persona sin autorización.","لا تترك الطرد مع شخص آخر دون إذن."],
 ["Haz foto del buzón / portal.","صوّر صندوق البريد أو المدخل."],
 ["Marca la incidencia y avisa al DSP.","سجّل الحادثة وأبلغ مسؤول DSP."]]],
-[["No puedo acceder porque el camino es inseguro","لا أستطيع الوصول لأن الطريق غير آمن"],[
-["No entres. Tu seguridad va primero.","لا تدخل. سلامتك أولًا."],
-["Haz foto del acceso si puedes.","صوّر المدخل إن أمكن."],
-["Llama al cliente para quedar en un punto seguro.","اتصل بالعميل للالتقاء في مكان آمن."],
-["Avisa al DSP y marca la incidencia.","أبلغ مسؤول DSP وسجّل الحادثة."]],1],
+[["No puedo acceder porque el camino es peligroso", "لا أستطيع الوصول لأن الطريق خطير"],[["No entres. Tu seguridad va primero.", "لا تدخل. سلامتك أولًا."],
+["Márcalo como «Problema de acceso».", "سجّله كـ «مشكلة في الوصول»."],
+["Llama al DSP.", "اتصل بمسؤول DSP."]],1],
 [["Faltan datos en el paquete","بيانات ناقصة في الطرد"],[
 ["Haz foto de la etiqueta.","صوّر الملصق."],
 ["Revisa la app por si hay más información.","راجع التطبيق لعلّ فيه معلومات إضافية."],
@@ -260,14 +272,14 @@ direccion:{t:["Problemas con una dirección","مشاكل في عنوان"],items
 
 const PROC=[
 {t:["Uso correcto del Mentor","الاستخدام الصحيح لـ Mentor"],g:[
-[["Cómo generar un buen FICO","كيف تحصل على FICO جيد"],[
-["Respeta siempre los límites de velocidad.","احترم دائمًا حدود السرعة."],
-["No uses el móvil mientras conduces.","لا تستخدم الهاتف أثناء القيادة."],
-["Frena y acelera de forma suave.","افرمل وتسارع بهدوء."],
-["Toma las curvas despacio.","خذ المنعطفات ببطء."]]],
+[["Cómo sacar un buen FICO", "كيف تحصل على FICO جيد"],[["Pon siempre Mentor para que cuente el viaje.", "شغّل Mentor دائمًا حتى تُحتسب الرحلة."],
+["No tengas el móvil en modo ahorro de batería.", "لا تضع الهاتف في وضع توفير البطارية."],
+["No des acelerones ni frenazos.", "لا تتسارع ولا تفرمل بشكل مفاجئ."],
+["No uses el móvil mientras conduces.", "لا تستخدم الهاتف أثناء القيادة."],
+["Respeta siempre los límites de velocidad.", "احترم دائمًا حدود السرعة."]]],
 [["Cómo hacer que cuente el viaje","كيف تجعل الرحلة تُحتسب"],[
 ["Inicia sesión en Mentor antes de mover la furgoneta.","سجّل الدخول إلى Mentor قبل تحريك الشاحنة."],
-["Lleva el móvil con batería, datos y ubicación activados.","احرص على أن يكون الهاتف مشحونًا والبيانات والموقع مفعّلة."],
+["Lleva datos y ubicación activados y el móvil sin ahorro de batería.","فعّل البيانات والموقع، ولا تضع الهاتف في وضع توفير البطارية."],
 ["No cierres la app durante la ruta.","لا تغلق التطبيق أثناء الجولة."],
 ["Al terminar, comprueba que el viaje aparece registrado.","عند الانتهاء، تأكد من أن الرحلة ظهرت مسجّلة."]]],
 [["Ponerlo al inicio y quitarlo al final","شغّله في البداية وأوقفه في النهاية"],[
@@ -278,23 +290,26 @@ const PROC=[
 ["Identifica qué fallo se repite (velocidad, frenazos, móvil…).","حدّد الخطأ الذي يتكرر (السرعة، الفرملة، الهاتف…)."],
 ["Céntrate en corregir ese fallo en los siguientes días.","ركّز على تصحيح هذا الخطأ في الأيام التالية."],
 ["Si tienes dudas, pide consejo a tu DSP.","إذا كانت لديك أسئلة، اطلب النصيحة من مسؤول DSP."]]]]},
-{t:["Marcar correctamente las entregas","تسجيل التسليمات بشكل صحيح"],g:[[null,[
-["Marca la entrega tal como se ha hecho (en mano, buzón, vecino…).","سجّل التسليم كما تم فعلًا (باليد، صندوق البريد، الجار…)."],
-["Las entregas alternativas (vecino, lugar seguro) respáldalas con un SMS al cliente.","التسليمات البديلة (جار، مكان آمن) أكّدها برسالة SMS إلى العميل."],
-["Si la entrega pide foto, hazla bien: nítida, con el paquete y la puerta o el lugar visibles.","إذا طُلبت صورة للتسليم، التقطها جيدًا: واضحة، ويظهر فيها الطرد والباب أو المكان."]]]]},
-{t:["Marcar reintentos correctamente","تسجيل إعادة المحاولة بشكل صحيح"],g:[[null,[
-["Antes de marcar el reintento, intenta contactar con el cliente.","قبل تسجيل إعادة المحاولة، حاول التواصل مع العميل."],
-["Si es la segunda vez, hay que volver a ir al sitio.","إذا كانت المرة الثانية، يجب الذهاب إلى المكان مرة أخرى."],
-["Negocio cerrado por su hora de descanso: no lo marques, vuelve más tarde.","متجر مغلق بسبب وقت الاستراحة: لا تسجّله، وارجع لاحقًا."]]]]},
+{t:["Marcar correctamente las entregas","تسجيل التسليمات بشكل صحيح"],g:[[null,[["Marca la entrega tal como se ha hecho (en mano, buzón, vecino…).", "سجّل التسليم كما تم فعلًا (باليد، صندوق البريد، الجار…)."],
+["Las entregas alternativas (vecino, lugar seguro) respáldalas con un SMS al cliente.", "التسليمات البديلة (جار، مكان آمن) أكّدها برسالة SMS إلى العميل."]]],
+[["Entrega con foto", "التسليم مع صورة"],[["Saca la foto con el paquete apoyado en el suelo y que se vea la etiqueta.", "التقط الصورة والطرد موضوع على الأرض وتظهر فيها الملصقة."],
+["Que no se vea tu mano en la foto.", "لا يجب أن تظهر يدك في الصورة."],
+["Si el cliente tiene preferencia de entrega en la puerta, mándale un SMS final diciendo que se ha dejado en la puerta.", "إذا كان العميل يفضّل التسليم عند الباب، أرسل له رسالة SMS أخيرة تقول إن الطرد تُرك عند الباب."]]]]},
+{t:["Marcar reintentos correctamente","تسجيل إعادة المحاولة بشكل صحيح"],g:[[null,[["Llama al cliente desde la aplicación para buscar una alternativa.", "اتصل بالعميل من خلال التطبيق للبحث عن بديل."],
+["Si no contesta, mándale un SMS.", "إذا لم يرد، أرسل له رسالة SMS."],
+["Si no hay contacto, márcalo como «Cliente no disponible».", "إذا لم يكن هناك تواصل، سجّله كـ «العميل غير متاح»."],
+["Si es la segunda vez, hay que volver a ir al sitio.", "إذا كانت المرة الثانية، يجب الذهاب إلى المكان مرة أخرى."],
+["Negocio cerrado en su hora de descanso (mediodía): no lo marques, vuelve más tarde.", "متجر مغلق في وقت استراحته (الظهيرة): لا تسجّله، وارجع لاحقًا."]]]]},
 {t:["Paquetes incompletos","طرود ناقصة"],g:[[null,[
 ["Contacta con el cliente.","تواصل مع العميل."],
 ["Si no contesta, llama al servicio de asistencia.","إذا لم يرد، اتصل بخدمة المساعدة."],
 ["Después, habla con tu DSP.","بعد ذلك، تحدث مع مسؤول DSP."]]]]},
-{t:["Qué hacer en caso de siniestro o avería","ماذا تفعل في حالة حادث أو عطل"],w:1,g:[[null,[
-["Señaliza la vía de forma segura: warnings, chaleco y triángulos.","ضع الإشارات على الطريق بأمان: أضواء التحذير والسترة والمثلثات."],
-["Habla con tu DSP para comunicárselo.","تحدث مع مسؤول DSP لإبلاغه."],
-["Si es avería: llama a la grúa.","إذا كان عطلًا: اتصل بالونش (الرافعة)."],
-["Si es siniestro: haz un parte amistoso si hay conformidad; si no, llama a la policía.","إذا كان حادثًا: املأ تقرير الحادث الودي إذا كان هناك اتفاق؛ وإلا اتصل بالشرطة."]]]]},
+{t:["Qué hacer en caso de siniestro o avería","ماذا تفعل في حالة حادث أو عطل"],w:1,g:[[null,[["Delimita la zona y ponte los elementos de seguridad: baliza y chaleco.", "حدّد المنطقة وضع عناصر السلامة: إشارة التحذير الضوئية والسترة."],
+["Informa al DSP.", "أبلغ مسؤول DSP."],
+["Golpe con otro vehículo: haz el parte amistoso si hay conformidad; si no, llama a la policía.", "اصطدام مع مركبة أخرى: املأ تقرير الحادث الودي إذا كان هناك اتفاق؛ وإلا اتصل بالشرطة."],
+["Si la furgoneta puede seguir, continúa la marcha.", "إذا كانت الشاحنة تستطيع السير، تابع طريقك."],
+["Si no anda o es una avería, llama a la grúa que corresponda.", "إذا لم تعمل أو كان عطلًا، اتصل بالونش المناسب."],
+["Golpe solo con daños propios: avisa al DSP y espera sus instrucciones.", "اصطدام بأضرار في شاحنتك فقط: أبلغ مسؤول DSP وانتظر تعليماته."]]]]},
 {t:["Cómo rellenar el parte amistoso","كيف تملأ تقرير الحادث الودي"],g:[[null,[
 ["Usa un solo parte para los dos conductores y rellenadlo juntos.","استخدم نموذجًا واحدًا للسائقين واملآه معًا."],
 ["Apunta fecha, hora, lugar y si hay heridos o testigos.","اكتب التاريخ والوقت والمكان، وهل هناك مصابون أو شهود."],
@@ -303,9 +318,23 @@ const PROC=[
 ["Dibuja el croquis del accidente y señala el punto de choque.","ارسم مخطط الحادث وحدّد نقطة الاصطدام."],
 ["Firmad los dos solo si estáis de acuerdo; si no, no firmes.","يوقّع الاثنان فقط إذا كنتما متفقين؛ وإلا فلا توقّع."],
 ["Cada uno se queda una copia. Haz fotos y envíalas al DSP.","يحتفظ كل واحد بنسخة. التقط صورًا وأرسلها إلى مسؤول DSP."]]]]},
-{t:["Cómo proceder ante una baja laboral o común","ماذا تفعل في حالة إجازة مرضية (حادث عمل أو مرض عادي)"],g:[[null,[
-["Si es por mutua: llama al DSP y ve a la mutua con el volante.","إذا كانت عن طريق التأمين المهني (mutua): اتصل بمسؤول DSP واذهب إلى الـ mutua مع ورقة الإحالة (volante)."],
-["Si estás por ETT: comunícalo y ve a la ETT que te corresponda.","إذا كنت تعمل عبر وكالة توظيف مؤقت (ETT): أبلغهم واذهب إلى الـ ETT الخاصة بك."]]]]},
+{t:["Cómo proceder ante una baja laboral o común","ماذا تفعل في حالة إجازة مرضية (حادث عمل أو مرض عادي)"],g:[[["Baja laboral", "إجازة بسبب حادث عمل"],[["Es la que viene de un accidente en el trabajo, también en el trayecto de ida y vuelta de casa.", "هي الناتجة عن حادث أثناء العمل، وأيضًا في طريق الذهاب والعودة من المنزل."],
+["Ve siempre a la mutua. Llama antes al DSP y lleva el volante.", "اذهب دائمًا إلى الـ mutua. اتصل أولًا بمسؤول DSP وخذ ورقة الإحالة (volante)."],
+["Se cobra el 100% desde el primer día.", "تتقاضى 100% من الراتب من اليوم الأول."]]],
+[["Baja común", "إجازة مرضية عادية"],[["Es cuando no puedes trabajar por algo que te ha pasado fuera del trabajo.", "هي عندما لا تستطيع العمل بسبب شيء حدث لك خارج العمل."],
+["Los 3 primeros días no se cobran; después se cobra el 70%.", "الأيام الثلاثة الأولى بدون أجر؛ بعد ذلك تتقاضى 70%."],
+["La gestiona la Seguridad Social.", "تتولاها الضمان الاجتماعي (Seguridad Social)."]]],
+[["Si trabajas por ETT", "إذا كنت تعمل عبر ETT"],[["Comunícalo y ve a la ETT que te corresponda.", "أبلغهم واذهب إلى الـ ETT الخاصة بك."]]]]},
+{t:["Al acabar la ruta", "عند انتهاء الجولة"],g:[[null,[["Llama siempre al DSP para verificar que todas las entregas están correctas.", "اتصل دائمًا بمسؤول DSP للتحقق من أن جميع التسليمات صحيحة."]]]]},
+{t:["Buscar paquetes más rápido", "البحث عن الطرود بسرعة أكبر"],g:[[null,[["Cuando busques la parada actual, prepara también las 4 o 5 siguientes para ganar efectividad.", "عندما تبحث عن المحطة الحالية، جهّز أيضًا المحطات الأربع أو الخمس التالية لتكسب الفعالية."]]]]},
+{t:["Descanso durante la jornada", "الاستراحة خلال يوم العمل"],g:[[null,[["Las jornadas son de 9 horas como máximo.", "يوم العمل 9 ساعات كحد أقصى."],
+["Tienes una parada de 20 minutos, cuando lo consideres oportuno.", "لديك استراحة 20 دقيقة، في الوقت الذي تراه مناسبًا."]]]]},
+{t:["Permisos retribuidos", "الإجازات المدفوعة"],g:[[null,[["5 días por ingreso hospitalario de un familiar directo.", "5 أيام بسبب دخول أحد أفراد العائلة المباشرين إلى المستشفى."],
+["2 días por fallecimiento de un familiar.", "يومان بسبب وفاة أحد أفراد العائلة."],
+["16 semanas por nacimiento de un hijo.", "16 أسبوعًا بسبب ولادة طفل."],
+["1 día por mudanza.", "يوم واحد بسبب الانتقال إلى منزل جديد."],
+["1 día por renovación del carnet de conducir.", "يوم واحد لتجديد رخصة القيادة."],
+["1 día por examen oficial.", "يوم واحد لامتحان رسمي."]]]]},
 {t:["Fichajes","تسجيل الحضور"],g:[[null,[
 ["Ficha siempre al empezar la jornada.","سجّل الحضور دائمًا عند بداية اليوم."],
 ["Ficha siempre al finalizar la jornada.","سجّل الانصراف دائمًا عند نهاية اليوم."],
@@ -331,6 +360,84 @@ const RULES=[
 ["clip",["Verificar que el viaje cuenta cuando lo apagamos","تأكد من أن الرحلة تُحتسب عند إيقاف التطبيق"]]];
 
 const EN={
+"Paquete con QR roto o que no se lee":"Parcel with a broken or unreadable QR",
+"Introduce el ID del paquete de forma manual en la aplicación.":"Enter the parcel ID manually in the app.",
+"Si aun así no funciona, avisa al DSP.":"If it still doesn't work, tell your DSP.",
+"El cliente no está en casa / no disponible":"The customer isn't home / unavailable",
+"Llama al cliente desde la aplicación para buscar una alternativa.":"Call the customer through the app to find an alternative.",
+"Si no contesta, mándale un SMS.":"If they don't answer, send them an SMS.",
+"Si no hay contacto, márcalo como «Cliente no disponible».":"If there's no contact, mark it as “Customer unavailable”.",
+"El negocio está cerrado":"The business is closed",
+"Márcalo como «Negocio cerrado» solo si está cerrado cuando debería estar abierto.":"Mark it as “Business closed” only if it's closed when it should be open.",
+"Al mediodía no marques nada: están en su descanso. Vuelve más tarde.":"At midday don't mark anything: they're on their break. Come back later.",
+"No me deja marcar la entrega por mala geolocalización":"I can't mark the delivery because of wrong geolocation",
+"Pon el modo avión e intenta mover el cursor a la ubicación correcta.":"Turn on airplane mode and try moving the cursor to the right location.",
+"Si no funciona, llama al servicio de asistencia.":"If that doesn't work, call the support service.",
+"Última opción: mándalo al grupo para que lo marquen.":"Last resort: send it to the group so they mark it.",
+"No encuentro un paquete (paquete perdido)":"I can't find a parcel (lost parcel)",
+"Espera a terminar la ruta: puede aparecer.":"Wait until you finish the route: it may turn up.",
+"Al finalizar, márcalo como «Falta paquete».":"When you finish, mark it as “Missing parcel”.",
+"El paquete está dañado":"The parcel is damaged",
+"Márcalo como «Paquete dañado» en la aplicación.":"Mark it as “Damaged parcel” in the app.",
+"Paquete OTP (paquete caro)":"OTP parcel (expensive parcel)",
+"Solo se entrega si el cliente te da el código OTP.":"Only deliver it if the customer gives you the OTP code.",
+"Sin código OTP, no lo entregues.":"Without the OTP code, don't deliver it.",
+"Paquetes Atlas":"Atlas parcels",
+"Los paquetes Atlas los entrega manualmente el DSP.":"Atlas parcels are delivered manually by the DSP.",
+"Si son de hub: mételos en la saca que corresponda; se entregarán en el hub.":"If they're for the hub: put them in the matching bag; they'll be delivered at the hub.",
+"Si son para un particular: se recogen y se entregan.":"If they're for a private customer: they're collected and delivered.",
+"Si es necesario, para en un lugar seguro.":"If needed, stop in a safe place.",
+"Llama siempre al DSP para ver cómo proceder.":"Always call your DSP to see how to proceed.",
+"Delimita la zona y ponte los elementos de seguridad: baliza y chaleco.":"Mark off the area and use the safety gear: warning beacon and vest.",
+"Informa al DSP.":"Tell your DSP.",
+"Si la furgoneta puede seguir, continúa la marcha.":"If the van can keep going, carry on.",
+"He tenido un golpe con otro vehículo":"I've hit another vehicle",
+"Haz el parte amistoso.":"Fill in the joint accident report.",
+"Si la furgoneta no anda, llama a la grúa que corresponda.":"If the van won't run, call the right tow truck.",
+"Golpe con daños solo en mi furgoneta":"Bump with damage only to my van",
+"Avisa al DSP y espera sus instrucciones.":"Tell your DSP and wait for instructions.",
+"No puedo acceder porque el camino es peligroso":"I can't get there because the road is dangerous",
+"Márcalo como «Problema de acceso».":"Mark it as “Access problem”.",
+"Llama al DSP.":"Call your DSP.",
+"Cómo sacar un buen FICO":"How to get a good FICO score",
+"Pon siempre Mentor para que cuente el viaje.":"Always turn on Mentor so the trip counts.",
+"No tengas el móvil en modo ahorro de batería.":"Don't keep your phone in battery saver mode.",
+"No des acelerones ni frenazos.":"Don't accelerate or brake harshly.",
+"Lleva datos y ubicación activados y el móvil sin ahorro de batería.":"Keep data and location on, and the phone out of battery saver.",
+"Entrega con foto":"Delivery with photo",
+"Saca la foto con el paquete apoyado en el suelo y que se vea la etiqueta.":"Take the photo with the parcel on the ground and the label visible.",
+"Que no se vea tu mano en la foto.":"Your hand must not appear in the photo.",
+"Si el cliente tiene preferencia de entrega en la puerta, mándale un SMS final diciendo que se ha dejado en la puerta.":"If the customer prefers delivery at the door, send a final SMS saying it was left at the door.",
+"Negocio cerrado en su hora de descanso (mediodía): no lo marques, vuelve más tarde.":"Business closed for its break (midday): don't mark it, come back later.",
+"Golpe con otro vehículo: haz el parte amistoso si hay conformidad; si no, llama a la policía.":"Collision with another vehicle: fill in the joint report if you agree; if not, call the police.",
+"Si no anda o es una avería, llama a la grúa que corresponda.":"If it won't run or it's a breakdown, call the right tow truck.",
+"Golpe solo con daños propios: avisa al DSP y espera sus instrucciones.":"Damage only to your own van: tell your DSP and wait for instructions.",
+"Baja laboral":"Work-related leave",
+"Es la que viene de un accidente en el trabajo, también en el trayecto de ida y vuelta de casa.":"It comes from an accident at work, including the commute to and from home.",
+"Ve siempre a la mutua. Llama antes al DSP y lleva el volante.":"Always go to the mutua. Call your DSP first and take the referral form (volante).",
+"Se cobra el 100% desde el primer día.":"You're paid 100% from day one.",
+"Baja común":"Common sick leave",
+"Es cuando no puedes trabajar por algo que te ha pasado fuera del trabajo.":"When you can't work because of something that happened outside work.",
+"Los 3 primeros días no se cobran; después se cobra el 70%.":"The first 3 days are unpaid; after that you get 70%.",
+"La gestiona la Seguridad Social.":"It's managed by Social Security.",
+"Si trabajas por ETT":"If you work through a temp agency (ETT)",
+"Comunícalo y ve a la ETT que te corresponda.":"Let them know and go to your ETT.",
+"Al acabar la ruta":"At the end of the route",
+"Llama siempre al DSP para verificar que todas las entregas están correctas.":"Always call your DSP to check that all deliveries are correct.",
+"Buscar paquetes más rápido":"Finding parcels faster",
+"Cuando busques la parada actual, prepara también las 4 o 5 siguientes para ganar efectividad.":"When you look for the current stop, also get the next 4 or 5 ready to save time.",
+"Descanso durante la jornada":"Break during the shift",
+"Las jornadas son de 9 horas como máximo.":"Shifts are 9 hours maximum.",
+"Tienes una parada de 20 minutos, cuando lo consideres oportuno.":"You have one 20-minute break, whenever you see fit.",
+"Permisos retribuidos":"Paid leave",
+"5 días por ingreso hospitalario de un familiar directo.":"5 days for a close relative's hospital admission.",
+"2 días por fallecimiento de un familiar.":"2 days for the death of a relative.",
+"16 semanas por nacimiento de un hijo.":"16 weeks for the birth of a child.",
+"1 día por mudanza.":"1 day for moving house.",
+"1 día por renovación del carnet de conducir.":"1 day to renew your driving licence.",
+"1 día por examen oficial.":"1 day for an official exam.",
+"Respuestas rápidas":"Quick answers",
+"¿Tu duda no está? Escríbela:":"Your question isn't here? Write it:",
 "Acceso para empresas":"Company access",
 "Conductor individual":"Individual driver","Pago único. Descárgala en Google Play.":"One-time payment. Download it on Google Play.","Próximamente":"Coming soon","Pack empresa":"Company pack","20 descargas para tus conductores (25 € cada una).":"20 downloads for your drivers (€25 each).","¿Necesitas más descargas? Pide un pack a medida.":"Need more downloads? Ask for a custom pack.","Solicitar":"Request",
 "¿Quieres el código para tu empresa?":"Want a code for your company?","Ver precios":"See prices","Consigue Driver Assistant":"Get Driver Assistant",
@@ -594,7 +701,7 @@ ${PROC.map((p,i)=>`<button class="item ${p.go?'go':''}" ${p.go?`data-go="${p.go}
 
 function dudas(){
 const d=store.get('da-dud')||{c:0,t:''};
-app.innerHTML=`<h2>${L(T.dud)}</h2><p class="sub">${L(T.dudSub)}</p>
+app.innerHTML=`<h2>${L(T.dud)}</h2><p class="sub">${L(T.dudSub)}</p><h4 class="gh">${L(T.quick)}</h4><div class="list" style="margin-bottom:8px">${PROC.map((p,i)=>i).filter(i=>["Permisos retribuidos","Cómo proceder ante una baja laboral o común","Descanso durante la jornada","Fichajes"].includes(PROC[i].t[0])).map(i=>`<button class="item go" data-p="${i}"><i class="n">?</i><span>${L(PROC[i].t)}</span></button>`).join('')}</div><h4 class="gh">${L(T.otherQ)}</h4>
 <div class="form"><span class="lbl">${L(T.topic)}</span><div class="chips">${CATS.map((c,i)=>`<button class="chip" data-c="${i}" aria-pressed="${i===d.c}">${L(c)}</button>`).join('')}</div>
 <label class="lbl" for="dq">${L(T.yourQ)}</label><textarea id="dq" rows="5" placeholder="${L(T.ph)}">${esc(d.t)}</textarea>
 <a class="wa" id="wa" target="_blank" rel="noopener">${L(T.wa)}</a><button class="close" id="cp">${L(T.copy)}</button><p class="note">${L(T.waHint)}</p></div>`;
