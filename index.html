@@ -45,7 +45,7 @@ h2{font:800 34px/1.05 "Barlow Condensed",sans-serif;margin:6px 0 4px;text-wrap:b
 .big small{opacity:.85;font-size:15px}
 .big svg{flex:none;width:64px;height:64px}
 .b1{background:linear-gradient(135deg,#d6262c,#a5141a)}.b2{background:linear-gradient(135deg,#1e6bff,#0c43c4)}.b3{background:linear-gradient(135deg,#0b1f4d,#183a8a)}.b4{background:linear-gradient(135deg,#16a34a,#0f7a3a)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--card);padding:6px;border-radius:16px;border:1px solid var(--line);margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--card);padding:6px;border-radius:16px;border:1px solid var(--line);margin-bottom:14px}
 .tab{min-height:52px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:700 16px/1.1 "Barlow Condensed",sans-serif;cursor:pointer;padding:6px}
 .tab[aria-selected=true]{background:var(--blue);color:#fff}
 .search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
@@ -150,11 +150,11 @@ wa:["Enviar por WhatsApp","إرسال عبر واتساب"],copy:["Copiar texto"
 hi:["Hola, tengo una duda sobre","مرحبًا، لدي سؤال حول"],waHint:["WhatsApp se abrirá para que elijas el contacto de tu DSP.","سيفتح واتساب لتختار جهة اتصال مسؤول DSP."],
 procTap:["Toca un tema para ver los pasos.","اضغط على موضوع لترى الخطوات."],
 need:["¿Qué necesitas?","ماذا تحتاج؟"],pick:["Elige un apartado.","اختر قسمًا."],
-prob:["Problemas durante el día","مشاكل خلال اليوم"],probS:["Paquete · Furgoneta · Dirección","طرد · شاحنة · عنوان"],
+prob:["Problemas durante el día","مشاكل خلال اليوم"],probS:["Paquete · Furgoneta · Dirección · Locker","طرد · شاحنة · عنوان · Locker"],
 proc:["Procesos a seguir durante la jornada","الإجراءات خلال يوم العمل"],procS:["Del inicio al fin de la jornada","من بداية اليوم إلى نهايته"],
 ment:["Uso de Mentor","استخدام Mentor"],mentS:["Normas y objetivo FICO 810","القواعد وهدف FICO 810"],
 tap:["Toca el problema para ver qué hacer.","اضغط على المشكلة لترى ماذا تفعل."],
-tabs:{paquete:["Paquete","طرد"],furgoneta:["Furgoneta","الشاحنة"],direccion:["Dirección","العنوان"]},
+tabs:{paquete:["Paquete","طرد"],furgoneta:["Furgoneta","الشاحنة"],direccion:["Dirección","العنوان"],locker:["Locker","Locker"]},
 search:["Buscar problema…","ابحث عن مشكلة…"],none:["Sin resultados.","لا توجد نتائج."],
 warn:["Tu seguridad primero. Si hay peligro o heridos, llama al 112.","سلامتك أولًا. إذا كان هناك خطر أو مصابون، اتصل بـ 112."],
 ok:["Entendido","فهمت"],mark:["Marca cada paso al hacerlo.","ضع علامة على كل خطوة عند إنجازها."],
@@ -268,7 +268,14 @@ direccion:{t:["Problemas con una dirección","مشاكل في عنوان"],items
 [["El cliente no corresponde con el titular del paquete","العميل ليس صاحب الطرد"],[
 ["Comprueba el nombre de la etiqueta.","تحقق من الاسم على الملصق."],
 ["Entrega solo si está autorizado (vecino, familiar) según las normas.","سلّم فقط لشخص مخوَّل (جار، فرد من العائلة) حسب القواعد."],
-["Si dudas, no entregues y avisa al DSP.","إذا شككت، لا تسلّم وأبلغ مسؤول DSP."]]]]}};
+["Si dudas, no entregues y avisa al DSP.","إذا شككت، لا تسلّم وأبلغ مسؤول DSP."]]]]},
+locker:{t:["Situaciones de locker","حالات الـ Locker"],items:[
+[["Entrega en locker: no lee el código de entrada","التسليم في الـ Locker: لا يقرأ رمز الدخول"],[
+["Mete los paquetes de forma manual: marca la casilla «Ayuda» y escribe el ID del paquete.","أدخل الطرود يدويًا: ضع علامة على خانة «مساعدة» واكتب رقم تعريف الطرد (ID)."]]],
+[["El locker está roto o no funciona","الـ Locker معطّل أو لا يعمل"],[
+["Márcalo como «No funciona».","سجّله كـ «لا يعمل»."]]],
+[["Recogida en locker: la taquilla está vacía","الاستلام من الـ Locker: الخزانة فارغة"],[
+["Márcalo como «No se pudo recoger el paquete».","سجّله كـ «تعذّر استلام الطرد»."]]]]}};
 
 const PROC=[
 {t:["Uso correcto del Mentor","الاستخدام الصحيح لـ Mentor"],g:[
@@ -360,6 +367,15 @@ const RULES=[
 ["clip",["Verificar que el viaje cuenta cuando lo apagamos","تأكد من أن الرحلة تُحتسب عند إيقاف التطبيق"]]];
 
 const EN={
+"Locker":"Locker",
+"Situaciones de locker":"Locker situations",
+"Entrega en locker: no lee el código de entrada":"Locker delivery: the entry code won't scan",
+"Mete los paquetes de forma manual: marca la casilla «Ayuda» y escribe el ID del paquete.":"Enter the parcels manually: tick the “Help” box and type the parcel ID.",
+"El locker está roto o no funciona":"The locker is broken or not working",
+"Márcalo como «No funciona».":"Mark it as “Not working”.",
+"Recogida en locker: la taquilla está vacía":"Locker pickup: the compartment is empty",
+"Márcalo como «No se pudo recoger el paquete».":"Mark it as “Couldn't collect the parcel”.",
+"Paquete · Furgoneta · Dirección · Locker":"Parcel · Van · Address · Locker",
 "Paquete con QR roto o que no se lee":"Parcel with a broken or unreadable QR",
 "Introduce el ID del paquete de forma manual en la aplicación.":"Enter the parcel ID manually in the app.",
 "Si aun así no funciona, avisa al DSP.":"If it still doesn't work, tell your DSP.",
@@ -658,7 +674,7 @@ sheet.classList.add('on');panel.scrollTop=0;document.getElementById('cl').focus(
 function open(i){const d=P[tab],x=d.items[i];showSheet(d.t,x[0],[[null,x[1]]],x[2])}
 const MAIL='vargasstiven373@gmail.com';
 function reqForm(){
-const cats=[T.tabs.paquete,T.tabs.furgoneta,T.tabs.direccion,T.other],keys=['paquete','furgoneta','direccion'];
+const cats=[T.tabs.paquete,T.tabs.furgoneta,T.tabs.direccion,T.tabs.locker,T.other],keys=['paquete','furgoneta','direccion','locker'];
 let c=Math.max(0,keys.indexOf(tab));
 panel.innerHTML=`<div class="cat">${L(T.prob)}</div><h3>${L(T.reqT)}</h3><div class="rf" id="rf">
 <span class="lbl">${L(T.ptype)}</span><div class="chips">${cats.map((x,i)=>`<button class="chip" data-rc="${i}" aria-pressed="${i===c}">${L(x)}</button>`).join('')}</div>
@@ -670,7 +686,7 @@ panel.innerHTML=`<div class="cat">${L(T.prob)}</div><h3>${L(T.reqT)}</h3><div cl
 <button class="close" id="cl" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L(T.cancel)}</button></div>`;
 sheet.classList.add('on');panel.scrollTop=0;
 const $=id=>document.getElementById(id),rd=$('rd'),rn=$('rn'),rs=$('rs'),re=$('re');
-const typ=()=>c<3?cats[c][0]:'Otro';
+const typ=()=>c<4?cats[c][0]:'Otro';
 const subj=()=>'Driver Assistant: nuevo problema ('+typ()+')';
 const body=()=>`Nuevo problema para añadir a Driver Assistant\n\nTipo: ${typ()}\nProblema: ${rd.value.trim()}\nConductor: ${rn.value.trim()||'-'}\nIdioma de la app: ${lang.toUpperCase()}`;
 rd.oninput=()=>{re.textContent=''};
